@@ -116,9 +116,9 @@ def lang_row(base, code, rel_prefix=""):
         href = f"{base}{suf}.html"
         links.append(f'<a href="{href}" hreflang="{hl}" lang="{hl}"{" class=on aria-current=true" if c == code else ""}>{label}</a>')
     nav_label = {"en": "Language", "fr": "Langue", "pt": "Idioma", "sw": "Lugha"}[code]
-    return ('<!-- afs-lang:start --><style id="afs-lang-css">.afs-lang{background:#0B1C33;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;'
+    return ('<!-- afs-lang:start --><style id="afs-lang-css">.afs-lang{background:#0E1B3F;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;'
             'text-align:center;padding:6px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.afs-lang a{color:#C9D6E6;text-decoration:none;padding:9px 10px;'
-            'border-radius:8px;display:inline-flex;align-items:center;min-height:40px}.afs-lang a.on{background:#14B8A6;color:#06221F}@media print{.afs-lang{display:none}}</style>'
+            'border-radius:8px;display:inline-flex;align-items:center;min-height:40px}.afs-lang a.on{background:#7FD39B;color:#0E1B3F}@media print{.afs-lang{display:none}}</style>'
             f'<nav class="afs-lang" translate="no" aria-label="{nav_label}">' + "".join(links) + "</nav><!-- afs-lang:end -->")
 
 
@@ -228,9 +228,9 @@ def ip_css(codes):
     focus = ",".join(f"#l-{c}:focus-visible~* .afs-langs label[for=l-{c}]" for c in codes)
     return ('<!-- afs-i18n:start --><style id="afs-i18n-css">.lr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}'
             f"{hide}{{display:none!important}}"
-            '.afs-langs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.afs-langs label{border:1px solid #D6DEE8;background:#fff;color:#1A365D;'
+            '.afs-langs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.afs-langs label{border:1px solid #D6DEE8;background:#E4EAF3;color:#1B2C55;'
             'border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-family:inherit}'
-            f"{lab}{{background:#0D9488;color:#fff;border-color:#0D9488}}{focus}{{outline:2px solid #0D9488;outline-offset:3px}}"
+            f"{lab}{{background:#106A30;color:#fff;border-color:#106A30}}{focus}{{outline:2px solid #106A30;outline-offset:3px}}"
             '@media (prefers-color-scheme:dark){.afs-langs label{background:#16223A;color:#E6EEF7;border-color:#2A3A55}}'
             "</style><!-- afs-i18n:end -->")
 

@@ -6,27 +6,27 @@
 <title>Formulaire de recrutement et d'intelligence de marché</title>
 <style>
 :root{
-  --navy:#1A365D; --teal:#0D9488; --green:#22C55E; --gold:#E9C46A;
-  --light:#F8FAFC; --border:#CBD5E1; --text:#1F2937; --muted:#64748B;
+  --navy:#1B2C55; --teal:#106A30; --green:#16843D; --gold:#7FD39B;
+  --light:#EEF1F7; --border:#CBD5E1; --text:#1F2937; --muted:#4A5670;
 }
 *{box-sizing:border-box;}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#EEF2F6;color:var(--text);}
-.wrap{max-width:640px;margin:0 auto;background:#fff;min-height:100vh;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#EEF1F7;color:var(--text);}
+.wrap{max-width:640px;margin:0 auto;background:#E4EAF3;min-height:100vh;}
 header.top{background:var(--navy);color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:10;}
 header.top .brand{display:flex;align-items:center;gap:10px;}
-header.top img{width:40px;height:40px;border-radius:8px;background:#fff;padding:2px;}
+header.top img{width:40px;height:40px;border-radius:8px;background:#E4EAF3;padding:2px;}
 header.top .brandtext{font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.25;opacity:.92;}
 header.top h1{font-size:20px;margin:12px 0 2px;line-height:1.25;}
 header.top .sub{font-size:13px;color:var(--gold);font-weight:700;margin:0;}
 header.top .purpose{font-size:12.5px;color:#CBD5E1;margin:4px 0 0;}
-.progress-wrap{height:5px;background:#0F2745;margin-top:12px;border-radius:3px;overflow:hidden;}
+.progress-wrap{height:5px;background:#0E1B3F;margin-top:12px;border-radius:3px;overflow:hidden;}
 .progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0%;transition:width .25s;}
 .progress-label{font-size:11px;color:#CBD5E1;margin-top:4px;}
 main{padding:14px 16px 40px;}
 .cover-fields{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:10px;}
 .cover-fields .field, .cover-fields .field-row{border-bottom:1px solid var(--border);padding:10px 12px;}
 .cover-fields .field:last-child{border-bottom:none;}
-details.section{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden;background:#fff;}
+details.section{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden;background:#E4EAF3;}
 details.section summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;gap:10px;background:var(--light);border-left:4px solid var(--teal);}
 details.section summary::-webkit-details-marker{display:none;}
 .sec-num{background:var(--navy);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:3px 9px;flex-shrink:0;}
@@ -40,14 +40,14 @@ details[open] summary .chev{transform:rotate(180deg);}
 label, .qlabel{display:block;font-weight:700;font-size:13.5px;color:var(--navy);margin-bottom:6px;}
 .hint{font-size:12px;color:var(--muted);margin:0 0 8px;font-style:italic;}
 input[type=text], input[type=date], input[type=email], input[type=tel], textarea{
-  width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;background:#fff;color:var(--text);
+  width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;background:#E4EAF3;color:var(--text);
 }
 input:focus, textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);}
 textarea{resize:vertical;}
 .opts{display:flex;flex-wrap:wrap;gap:8px;}
-.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-weight:500;font-size:13.5px;color:var(--text);flex:1 1 auto;min-width:120px;cursor:pointer;background:#fff;}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-weight:500;font-size:13.5px;color:var(--text);flex:1 1 auto;min-width:120px;cursor:pointer;background:#E4EAF3;}
 .opt input{width:18px;height:18px;flex-shrink:0;accent-color:var(--teal);}
-.opt:has(input:checked){border-color:var(--teal);background:#EAF7F5;font-weight:700;}
+.opt:has(input:checked){border-color:var(--teal);background:#EAF4EE;font-weight:700;}
 .opt.decl{min-width:100%;align-items:flex-start;}
 .opt.decl input{margin-top:2px;}
 .rate-block{margin-bottom:10px;}
@@ -65,7 +65,7 @@ textarea{resize:vertical;}
 .card .field label{font-size:12.5px;}
 .rm-btn{position:absolute;top:8px;right:8px;background:#FEE2E2;color:#B91C1C;border:none;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;}
 .add-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;width:100%;margin-top:4px;}
-.footer-actions{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;}
+.footer-actions{position:sticky;bottom:0;background:#E4EAF3;border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;}
 .btn{flex:1;padding:13px;border-radius:9px;font-weight:700;font-size:14px;border:none;cursor:pointer;text-align:center;}
 .btn-primary{background:linear-gradient(90deg,var(--teal),var(--green));color:#fff;}
 .btn-secondary{background:var(--light);color:var(--navy);border:1px solid var(--border);}
@@ -79,7 +79,7 @@ textarea{resize:vertical;}
 @media print{
   header.top, .footer-actions, details.section, .btn-secondary{display:none !important;}
   #summaryPane{display:block !important;}
-  body{background:#fff;}
+  body{background:#E4EAF3;}
   .wrap{min-height:0;}
 }
 
@@ -87,7 +87,7 @@ textarea{resize:vertical;}
 .minor-hide{display:none !important;}
 .age-badge{display:none;font-size:12.5px;font-weight:700;color:var(--navy);margin:-4px 0 12px;}
 .age-badge.show{display:block;}
-.age-badge.minor{color:#92400E;background:#FEF3C7;border:1px solid var(--gold);border-radius:6px;padding:6px 10px;}
+.age-badge.minor{color:#106A30;background:#EAF4EE;border:1px solid var(--gold);border-radius:6px;padding:6px 10px;}
 </style>
 </head>
 <body><!-- afs-bar:start --><style id="afs-bar-css">
@@ -116,7 +116,11 @@ textarea{resize:vertical;}
 @media (min-width:960px){.afs-links{display:flex}.afs-mob{display:none}}
 @media (max-width:959px){.afs-brand small{display:none}.afs-brand{margin-right:0;font-size:16px}.afs-in{padding:0 8px}}
 @media print{.afs-bar{display:none}}
-</style><nav aria-label="Afritech Sports" class="afs-bar"><div class="afs-in"><a class="afs-brand" href="https://afritechsports.github.io/">Afritech Sports<small>Technology and Innovation Group</small></a><div class="afs-links"><a href="https://afritechsports.github.io/">Accueil</a><a href="https://afritechsports.github.io/technology/">Technologie sportive</a><a href="https://afritechsports.github.io/advisory/">Services de conseil</a><a href="https://afritechsports.github.io/innovation/">Innovation</a><details class="afs-dd"><summary>Nos pôles d'analyse</summary><div class="afs-list"><a href="https://afritech-advisory.github.io/afritech-matchiq/">Bibliothèque MatchIQ</a><a href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/">Tournament Desk U-17</a><a aria-current="page" class="on" href="https://afritech-advisory.github.io/afritech-sports-cv-desk/">Bureau CV</a></div></details><a class="afs-talk" href="https://afritechsports.github.io/?src=cv#talk">Parlez-nous</a></div><div class="afs-mob"><a href="https://afritechsports.github.io/">⌂ Accueil</a><details class="afs-dd"><summary>☰ Menu</summary><div class="afs-list"><a href="https://afritechsports.github.io/">Accueil</a><a href="https://afritechsports.github.io/technology/">Technologie sportive</a><a href="https://afritechsports.github.io/advisory/">Services de conseil</a><a href="https://afritechsports.github.io/innovation/">Innovation</a><span class="afs-lab">Nos pôles d'analyse</span><a href="https://afritech-advisory.github.io/afritech-matchiq/">Bibliothèque MatchIQ</a><a href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/">Tournament Desk U-17</a><a aria-current="page" class="on" href="https://afritech-advisory.github.io/afritech-sports-cv-desk/">Bureau CV</a><a class="afs-talk" href="https://afritechsports.github.io/?src=cv#talk">Parlez-nous sur WhatsApp</a></div></details></div></div></nav><script>(function(){document.addEventListener('click',function(e){document.querySelectorAll('.afs-bar details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})})();</script><!-- afs-bar:end --><!-- afs-lang:start --><style id="afs-lang-css">.afs-lang{background:#0B1C33;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:6px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.afs-lang a{color:#C9D6E6;text-decoration:none;padding:9px 10px;border-radius:8px;display:inline-flex;align-items:center;min-height:40px}.afs-lang a.on{background:#14B8A6;color:#06221F}@media print{.afs-lang{display:none}}</style><nav class="afs-lang" translate="no" aria-label="Langue"><a href="scout.html" hreflang="en" lang="en">English</a><a href="scout-fr.html" hreflang="fr" lang="fr" class=on aria-current=true>Français</a><a href="scout-ptbr.html" hreflang="pt-BR" lang="pt-BR">Português (BR)</a><a href="scout-sw.html" hreflang="sw" lang="sw">Kiswahili</a></nav><!-- afs-lang:end --><!-- Afritech Sports reference AFTSCTHBDVRE --><span aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">Afritech Sports reference AFTSCTHBDVRE</span>
+/* brand fixes v6 (29 Nov 2026): green highlight words on navy use the AA-safe soft green; buttons in one list share one width on phones; loss badges use an AA red */
+.hero h1 em,.hero h2 em{color:#7FD39B}
+@media (max-width:640px){.btns{flex-direction:column;align-items:stretch}.btns>a,.btns>button{width:100%;justify-content:center;text-align:center}}
+.res.L{color:#B91C1C}
+</style><nav aria-label="Afritech Sports" class="afs-bar"><div class="afs-in"><a class="afs-brand" href="https://afritechsports.github.io/">Afritech Sports<small>Technology and Innovation Group</small></a><div class="afs-links"><a href="https://afritechsports.github.io/">Accueil</a><a href="https://afritechsports.github.io/technology/">Technologie sportive</a><a href="https://afritechsports.github.io/advisory/">Services de conseil</a><a href="https://afritechsports.github.io/innovation/">Innovation</a><details class="afs-dd"><summary>Nos pôles d'analyse</summary><div class="afs-list"><a href="https://afritech-advisory.github.io/afritech-matchiq/">Bibliothèque MatchIQ</a><a href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/">Tournament Desk U-17</a><a aria-current="page" class="on" href="https://afritech-advisory.github.io/afritech-sports-cv-desk/">Bureau CV</a></div></details><a class="afs-talk" href="https://afritechsports.github.io/?src=cv#talk">Parlez-nous</a></div><div class="afs-mob"><a href="https://afritechsports.github.io/">⌂ Accueil</a><details class="afs-dd"><summary>☰ Menu</summary><div class="afs-list"><a href="https://afritechsports.github.io/">Accueil</a><a href="https://afritechsports.github.io/technology/">Technologie sportive</a><a href="https://afritechsports.github.io/advisory/">Services de conseil</a><a href="https://afritechsports.github.io/innovation/">Innovation</a><span class="afs-lab">Nos pôles d'analyse</span><a href="https://afritech-advisory.github.io/afritech-matchiq/">Bibliothèque MatchIQ</a><a href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/">Tournament Desk U-17</a><a aria-current="page" class="on" href="https://afritech-advisory.github.io/afritech-sports-cv-desk/">Bureau CV</a><a class="afs-talk" href="https://afritechsports.github.io/?src=cv#talk">Parlez-nous sur WhatsApp</a></div></details></div></div></nav><script>(function(){document.addEventListener('click',function(e){document.querySelectorAll('.afs-bar details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})})();</script><!-- afs-bar:end --><!-- afs-lang:start --><style id="afs-lang-css">.afs-lang{background:#0E1B3F;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:6px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.afs-lang a{color:#C9D6E6;text-decoration:none;padding:9px 10px;border-radius:8px;display:inline-flex;align-items:center;min-height:40px}.afs-lang a.on{background:#7FD39B;color:#0E1B3F}@media print{.afs-lang{display:none}}</style><nav class="afs-lang" translate="no" aria-label="Langue"><a href="scout.html" hreflang="en" lang="en">English</a><a href="scout-fr.html" hreflang="fr" lang="fr" class=on aria-current=true>Français</a><a href="scout-ptbr.html" hreflang="pt-BR" lang="pt-BR">Português (BR)</a><a href="scout-sw.html" hreflang="sw" lang="sw">Kiswahili</a></nav><!-- afs-lang:end --><!-- Afritech Sports reference AFTSCTHBDVRE --><span aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">Afritech Sports reference AFTSCTHBDVRE</span>
 <div class="wrap">
   <header class="top">
     <div class="brand">
