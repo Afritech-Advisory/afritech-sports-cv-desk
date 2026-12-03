@@ -40,3 +40,19 @@ context and judge it on what it says.
 - Green text on light tints is #106A30; green text on navy is #7FD39B; button text on green is white. All text passes WCAG AA.
 - Chart series colours, the red error and loss state and the amber "to fill" markers on sample templates are kept for meaning.
 - The shared top bar (sitebar.py) carries a small "brand fixes v6" block that every page gets.
+
+## Motion system (3 Dec 2026)
+
+Before designing, generating or animating anything, read MOTION.md in full.
+
+Every colour, font, timing and motion value comes from that file.
+
+The file sets the look, not the ambition. When I say go all out, go all out.
+
+If something I ask for is not covered there, ask me rather than choosing for yourself.
+
+When you have finished, check your own frames against MOTION.md, fix what fails, and only then show me.
+
+- The block above is Charlie Hills' read-first rule from brand-intake (charlie947/motion-graphics-skills, MIT), word for word.
+- brand.md and MOTION.md here are copies. The master pair and the build script live in Afritech-Sports-Technology (`skills/motion-graphics/`); change the master there and rebuild with `--also`, never these copies by hand. The same goes for the 15 motion skills in `.claude/skills/`.
+- Player cards, share images and any animated CV or desk page follow MOTION.md; the brand colour rules above stay in force.
