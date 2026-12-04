@@ -34,12 +34,13 @@ context and judge it on what it says.
   dashes stay out unless Andrew lifts that rule.
 - Full rules: the afritech-anti-ai-writing-os and afritech-editor skills.
 
-## Brand colours (Andrew, 29 Nov 2026)
-- Same rule as the home site (afritechsports.github.io, CLAUDE.md "Brand rules"): one main colour, Afritech navy #1B2C55, and one accent, Afritech green #16843D. No orange, teal, gold or blue accents.
-- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #EAF4EE green band); dark areas use deep navy #0E1B3F.
-- Green text on light tints is #106A30; green text on navy is #7FD39B; button text on green is white. All text passes WCAG AA.
-- Chart series colours, the red error and loss state and the amber "to fill" markers on sample templates are kept for meaning.
-- The shared top bar (sitebar.py) carries a small "brand fixes v6" block that every page gets.
+## Brand (Andrew, settled 3 Dec 2026; replaces the 29 Nov v6 colours)
+- One main colour, Afritech logo navy #041448, and one accent, Afritech blue #006CD2. Montserrat only (never Inter). The Afritech logo on every visual. No further palette changes. No orange, teal, gold or green accents.
+- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #E6F0FA blue band); dark areas use logo navy #041448, with surfaces on navy as white at 6 to 10 % opacity.
+- Blue text on light tints is #0059AD; blue text on navy is #7DB8F2 (never #006CD2 as text on navy: 3.4:1); button text on blue is white. All text passes WCAG AA.
+- Montserrat is embedded in every page (SIL OFL 1.1, latin, weights 400 to 800), so offline dashboards stay self-contained.
+- Chart series colours, the red error and loss state, the amber "to fill" markers on sample templates and photo backgrounds are kept for meaning.
+- The shared top bar (sitebar.py) carries a small "brand fixes v7" block that every page gets.
 
 ## Motion system (3 Dec 2026)
 
