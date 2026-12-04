@@ -1,8 +1,10 @@
 """Afritech Sports site bar: one shared header (Home button + menu) for pages outside the home site.
 Self-contained (no fonts, images or scripts loaded), so offline match dashboards stay offline-safe."""
 H = "https://afritechsports.github.io/"
-LINKS = [("home", "Home", H), ("tech", "Sports Technology", H + "technology/"),
+# Same order as the home site menu bar (gate 6D, 4 Dec 2026): Home · What we do ▾ · Our desks ▾ · News · About us · Talk to us
+LINKS = [("tech", "Sports Technology", H + "technology/"),
          ("adv", "Advisory Services", H + "advisory/"), ("inn", "Innovation", H + "innovation/")]
+MORE = [("news", "News", H + "news/"), ("about", "About us", H + "about/")]
 DESKS = [("miq", "MatchIQ library", "https://afritech-advisory.github.io/afritech-matchiq/"),
          ("desk", "U-17 Tournament Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"),
          ("cv", "CV Desk", "https://afritech-advisory.github.io/afritech-sports-cv-desk/")]
@@ -28,6 +30,8 @@ CSS = """<style id="afs-bar-css">
 .afs-list .afs-talk{margin:8px 4px 4px;justify-content:center}
 .afs-lab{color:#7DB8F2;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;padding:12px 10px 4px;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}
 .afs-mob{display:flex;align-items:center;margin-left:auto;gap:4px}
+.afs-bar a.afs-home{font-weight:700;color:#fff}
+.afs-mob a.afs-home{border:1px solid rgba(255,255,255,.28)}
 .afs-mob .afs-list{left:auto;right:0}
 @media (min-width:960px){.afs-links{display:flex}.afs-mob{display:none}}
 @media (max-width:959px){.afs-brand small{display:none}.afs-brand{margin-right:0;font-size:16px}.afs-in{padding:0 8px}}
@@ -41,15 +45,20 @@ CSS = """<style id="afs-bar-css">
 def bar(active="", src="site"):
     talk = H + "?src=" + src + "#talk"
     prim = "".join(f'<a href="{u}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for k, t, u in LINKS)
+    more = "".join(f'<a href="{u}">{t}</a>' for k, t, u in MORE)
     desks = "".join(f'<a href="{u}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for k, t, u in DESKS)
-    js = ("<script>(function(){document.addEventListener('click',function(e){document.querySelectorAll('.afs-bar details[open]')"
-          ".forEach(function(d){if(!d.contains(e.target))d.open=false})})})();</script>")
+    js = ("<script>(function(){var q=function(){return document.querySelectorAll('.afs-bar details')};"
+          "document.addEventListener('click',function(e){q().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});"
+          "document.addEventListener('keydown',function(e){if(e.key==='Escape')q().forEach(function(d){d.open=false})})})();</script>")
     return (f'<!-- afs-bar:start -->{CSS}<nav class="afs-bar" aria-label="Afritech Sports"><div class="afs-in">'
             f'<a class="afs-brand" href="{H}">Afritech Sports<small>Technology and Innovation Group</small></a>'
-            f'<div class="afs-links">{prim}<details class="afs-dd"><summary>Our desks</summary><div class="afs-list">{desks}</div></details>'
+            f'<div class="afs-links"><a class="afs-home" href="{H}">Home</a>'
+            f'<details class="afs-dd"><summary>What we do</summary><div class="afs-list">{prim}</div></details>'
+            f'<details class="afs-dd"><summary>Our desks</summary><div class="afs-list">{desks}</div></details>{more}'
             f'<a class="afs-talk" href="{talk}">Talk to us</a></div>'
-            f'<div class="afs-mob"><a href="{H}">&#8962; Home</a><details class="afs-dd"><summary>&#9776; Menu</summary><div class="afs-list">'
-            f'{prim}<span class="afs-lab">Our desks</span>{desks}<a class="afs-talk" href="{talk}">Talk to us on WhatsApp</a></div></details></div>'
+            f'<div class="afs-mob"><a class="afs-home" href="{H}">&#8962; Home</a><details class="afs-dd"><summary>&#9776; Menu</summary><div class="afs-list">'
+            f'<a href="{H}">Home</a><span class="afs-lab">What we do</span>{prim}<span class="afs-lab">Our desks</span>{desks}<span class="afs-lab">Afritech Sports</span>{more}'
+            f'<a class="afs-talk" href="{talk}">Talk to us on WhatsApp</a></div></details></div>'
             f'</div></nav>{js}<!-- afs-bar:end -->')
 
 def inject(html, active, src):
