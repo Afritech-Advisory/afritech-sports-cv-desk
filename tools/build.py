@@ -34,6 +34,7 @@ INPLACE = {
     "scouts/sample-layout/index.html": ALL,
     "analysts/sample-layout/index.html": ALL,
     "forms/index.html": ALL,
+    "anwar-suljic/index.html": ALL,
     # Alen Suljić's Scout CV is in English and French; its own content switches itself, the build only
     # translates the site bar around it.
     "scouts/alen-suljic/index.html": ["en", "fr"],
