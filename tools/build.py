@@ -37,6 +37,8 @@ INPLACE = {
     # Alen Suljić's Scout CV is in English and French; its own content switches itself, the build only
     # translates the site bar around it.
     "scouts/alen-suljic/index.html": ["en", "fr"],
+    # Anthony Mwangi Muthee's Coach CV, the first coach on the desk, in all four languages.
+    "coaches/anthony-mwangi-muthee/index.html": ALL,
 }
 # English forms whose -fr, -ptbr and -sw copies the build writes
 GENERATED = ["coaches/coach-cv.html", "coaches/coach-assessment.html",
