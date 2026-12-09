@@ -5,7 +5,8 @@ H = "https://afritechsports.github.io/"
 LINKS = [("tech", "Sports Technology", H + "technology/"),
          ("adv", "Advisory Services", H + "advisory/"), ("inn", "Innovation", H + "innovation/")]
 MORE = [("news", "News", H + "news/"), ("about", "About us", H + "about/")]
-DESKS = [("miq", "MatchIQ library", "https://afritech-advisory.github.io/afritech-matchiq/"),
+DESKS = [("icc", "Intercontinental Cup Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/"),
+         ("miq", "MatchIQ library", "https://afritech-advisory.github.io/afritech-matchiq/"),
          ("desk", "U-17 Tournament Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"),
          ("cv", "CV Desk", "https://afritech-advisory.github.io/afritech-sports-cv-desk/")]
 CSS = """<style id="afs-bar-css">
