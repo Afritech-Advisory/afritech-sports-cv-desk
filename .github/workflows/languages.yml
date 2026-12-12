@@ -19,6 +19,8 @@ jobs:
         run: python tools/build.py
       - name: Pages in the pull request match the build
         run: git diff --exit-code -- . ':(exclude)forms/*-sw.pdf' || (echo "Run python3 tools/build.py and commit the result." && exit 1)
+      - name: Seen in match strip (rules, four languages)
+        run: python tools/test_seen_in_match.py
       - name: No English on any translated page at 390 px
         run: python tools/check_lang.py
       - if: failure()

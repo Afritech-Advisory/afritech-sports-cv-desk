@@ -2098,5 +2098,12 @@
  "Head coach · Nairobi, Kenya": "Entraîneur principal · Nairobi, Kenya",
  "Kenyan Premier League, National Super League and youth football · CAF C licence": "Kenyan Premier League, National Super League et football des jeunes · licence CAF C",
  "See his Coach CV": "Voir son CV d'entraîneur",
- "Looking for players or scouts?": "Vous cherchez des joueurs ou des recruteurs ?"
+ "Looking for players or scouts?": "Vous cherchez des joueurs ou des recruteurs ?",
+ "Seen in match": "Vu en match",
+ "Seen in": "Vu en",
+ "match": "match",
+ "matches": "matchs",
+ "Estimated automatically from match video by Afritech Sports": "Estimé automatiquement à partir de la vidéo du match par Afritech Sports",
+ "Positions measured from open match data, drawn by Afritech Sports": "Positions mesurées à partir de données de match ouvertes, dessinées par Afritech Sports",
+ "Positions measured from tracking data, drawn by Afritech Sports": "Positions mesurées à partir de données de suivi, dessinées par Afritech Sports"
 }
