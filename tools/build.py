@@ -83,6 +83,9 @@ def translate_bar(html, tr):
 
 
 def main():
+    # "Seen in match" strip on player pages that have a key frame (data/seen-in-match.json; none: no change)
+    import seen_in_match
+    seen_in_match.apply()
     tables, keep = i18n.load_tables()
     trs = {c: i18n.Tr(c, tables[c], keep) for c in ("fr", "pt", "sw")}
     changed = 0
