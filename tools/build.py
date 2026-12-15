@@ -38,6 +38,8 @@ INPLACE = {
     # Alen Suljić's Scout CV is in English and French; its own content switches itself, the build only
     # translates the site bar around it.
     "scouts/alen-suljic/index.html": ["en", "fr"],
+    # Anthony Mwangi Muthee's Coach CV, the first coach on the desk, in all four languages.
+    "coaches/anthony-mwangi-muthee/index.html": ALL,
 }
 # English forms whose -fr, -ptbr and -sw copies the build writes
 GENERATED = ["coaches/coach-cv.html", "coaches/coach-assessment.html",
@@ -82,6 +84,9 @@ def translate_bar(html, tr):
 
 
 def main():
+    # "Seen in match" strip on player pages that have a key frame (data/seen-in-match.json; none: no change)
+    import seen_in_match
+    seen_in_match.apply()
     tables, keep = i18n.load_tables()
     trs = {c: i18n.Tr(c, tables[c], keep) for c in ("fr", "pt", "sw")}
     changed = 0

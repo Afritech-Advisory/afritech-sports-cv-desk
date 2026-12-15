@@ -34,9 +34,37 @@ context and judge it on what it says.
   dashes stay out unless Andrew lifts that rule.
 - Full rules: the afritech-anti-ai-writing-os and afritech-editor skills.
 
-## Brand colours (Andrew, 29 Nov 2026)
-- Same rule as the home site (afritechsports.github.io, CLAUDE.md "Brand rules"): one main colour, Afritech navy #1B2C55, and one accent, Afritech green #16843D. No orange, teal, gold or blue accents.
-- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #EAF4EE green band); dark areas use deep navy #0E1B3F.
-- Green text on light tints is #106A30; green text on navy is #7FD39B; button text on green is white. All text passes WCAG AA.
-- Chart series colours, the red error and loss state and the amber "to fill" markers on sample templates are kept for meaning.
-- The shared top bar (sitebar.py) carries a small "brand fixes v6" block that every page gets.
+## Brand (Andrew, settled 3 Dec 2026; replaces the 29 Nov v6 colours)
+- One main colour, Afritech logo navy #041448, and one accent, Afritech blue #006CD2. Montserrat only (never Inter). The Afritech logo on every visual. No further palette changes. No orange, teal, gold or green accents.
+- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #E6F0FA blue band); dark areas use logo navy #041448, with surfaces on navy as white at 6 to 10 % opacity.
+- Blue text on light tints is #0059AD; blue text on navy is #7DB8F2 (never #006CD2 as text on navy: 3.4:1); button text on blue is white. All text passes WCAG AA.
+- Montserrat is embedded in every page (SIL OFL 1.1, latin, weights 400 to 800), so offline dashboards stay self-contained.
+- Chart series colours, the red error and loss state, the amber "to fill" markers on sample templates and photo backgrounds are kept for meaning.
+- The shared top bar (sitebar.py) carries a small "brand fixes v7" block that every page gets.
+
+## Motion system (3 Dec 2026)
+
+Before designing, generating or animating anything, read MOTION.md in full.
+
+Every colour, font, timing and motion value comes from that file.
+
+The file sets the look, not the ambition. When I say go all out, go all out.
+
+If something I ask for is not covered there, ask me rather than choosing for yourself.
+
+When you have finished, check your own frames against MOTION.md, fix what fails, and only then show me.
+
+- The block above is Charlie Hills' read-first rule from brand-intake (charlie947/motion-graphics-skills, MIT), word for word.
+- brand.md and MOTION.md here are copies. The master pair and the build script live in Afritech-Sports-Technology (`skills/motion-graphics/`); change the master there and rebuild with `--also`, never these copies by hand. The same goes for the 15 motion skills in `.claude/skills/`.
+- Player cards, share images and any animated CV or desk page follow MOTION.md; the brand colour rules above stay in force.
+
+## Andrew decides (Andrew, 13 Dec 2026, "I am the boss")
+- Andrew makes the calls on content, tools, order of work and what goes live. Where a choice is open, ask him a Gatekeeper question; don't decide it yourself.
+- A template he shares is there to take its ideas, its thought process and its visualisation. Build on them; don't replace them with your own approach.
+- Nothing goes on LinkedIn while the work behind it isn't ready. New published content waits in a pull request until he has seen it and merged it.
+
+## Professional standard, no shortcuts (Andrew, 13 Dec 2026, applies to every Afritech repo)
+In his words: "we're running a professional outfit here and not a unit in the hood so the standards that have been set and systems that we have developed cannot be ignored, sidestepped or can hallucinations etc be allowed out ... if Claude can't make it then ask Gemini or ChatGPT to do it and send it rather than doing a 3/10 pdf carousel for my LinkedIn pages."
+- **Standards and systems are followed, never sidestepped:** every rule, skill, template and check already set applies in full. If one can't be met, stop and say so; don't ship around it.
+- **No hallucinations go out:** every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
+- **Below standard never ships:** if Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to Andrew's template), the work goes to Gemini or ChatGPT and their result is sent instead of a weak one.

@@ -4,7 +4,7 @@ Football CVs for players, coaches, scouts and analysts, built and reviewed by Af
 
 Live: https://afritech-advisory.github.io/afritech-sports-cv-desk/
 
-© 2026 Afritech Sports Technology and Innovation Group Limited. All rights reserved. The forms, questions, layouts and pages in this repository may not be copied, adapted, republished or used to train AI systems without written permission. Contact: Advisory@afritechsports.com
+© 2026 Afritech Sports Technology and Innovation Group Limited. All rights reserved. The forms, questions, layouts and pages in this repository may not be copied, adapted, republished or used to train AI systems without written permission. Contact: andrewrukidi@gmail.com
 
 ## Languages
 
@@ -22,3 +22,12 @@ python3 tools/check_lang.py   # opens every translated page at 390 px; stops if 
 ```
 
 The same two steps run on every pull request (`.github/workflows/languages.yml`). Never publish with missing translations and never ship English inside a translated page.
+
+## "Seen in match" strip (12 Dec 2026)
+
+A player page gets one drawn still from a match, up to three fact chips, "Seen in N matches" and the
+source label, but only when a key frame exists for that player (`data/seen-in-match.json`, written by the
+automatic pipeline of the Afritech Sports key-moment layer; nobody places players or tags moments by hand).
+Under-18 players: only what was seen, no score, rating or value, never the word "failed".
+`python3 tools/build.py` inserts it; `python3 tools/test_seen_in_match.py` checks the rules, the four
+languages and the 390 px width.
