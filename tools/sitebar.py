@@ -41,6 +41,9 @@ CSS = """<style id="afs-bar-css">
 .hero h1 em,.hero h2 em{color:#7DB8F2}
 @media (max-width:640px){.btns{flex-direction:column;align-items:stretch}.btns>a,.btns>button{width:100%;justify-content:center;text-align:center}}
 .res.L{color:#B91C1C}
+/* menu bar on laptops v8 (Andrew, 16 Dec 2026: "the desktop has no menu bar at all"): the full bar shows from 900px, compact up to 1239px, so a laptop with display scaling or a half-width window still gets the menu bar in every language */
+@media (min-width:900px){.afs-links{display:flex}.afs-mob{display:none}}
+@media (min-width:900px) and (max-width:1239px){.afs-bar{font-size:13.5px}.afs-bar a,.afs-bar summary{padding:10px 6px}.afs-brand small{display:none}.afs-bar .afs-brand{font-size:16px;margin-right:6px}.afs-in{padding:0 8px;gap:2px}.afs-bar a.afs-talk{white-space:nowrap;max-width:none;padding:8px 10px}}
 </style>"""
 
 def bar(active="", src="site"):
