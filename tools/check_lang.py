@@ -65,7 +65,7 @@ def english_keys():
     keys = set()
     for page in list(build.INPLACE) + build.GENERATED + build.LEGACY:
         html = (ROOT / page).read_text(encoding="utf-8")
-        html = re.sub(r'<span class="L" data-l="(?:fr|pt|sw)"[^>]*>.*?</span>', "", html, flags=re.S)
+        html = re.sub(r'<span class="L" data-l="(?:fr|pt|sw|hr)"[^>]*>.*?</span>', "", html, flags=re.S)
         keys.update(i18n.keys(html))
     return keys
 
@@ -77,7 +77,9 @@ def main():
         shots.mkdir(parents=True, exist_ok=True)
     tables, keep = i18n.load_tables()
     en = english_keys()
-    found = {c: [] for c in ("fr", "pt", "sw")}
+    found = {c: [] for c in ("fr", "pt", "sw", "hr")}  # Croatian: in-place pages that offer it (Anwar Suljić)
+    hrf = i18n.I18N / "hr.json"
+    tables["hr"] = json.loads(hrf.read_text()) if hrf.exists() else {}
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox"], **({"executable_path": sys.argv[sys.argv.index("--chrome") + 1]} if "--chrome" in sys.argv else {}))
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)

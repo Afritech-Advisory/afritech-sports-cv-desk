@@ -21,6 +21,10 @@ I18N = ROOT / "i18n"
 LANGS = [("en", "English", "en", ""), ("fr", "Français", "fr", "-fr"),
          ("pt", "Português (BR)", "pt-BR", "-ptbr"), ("sw", "Kiswahili", "sw", "-sw")]
 OTHER = [l for l in LANGS if l[0] != "en"]
+# Croatian is offered on in-place pages only (Andrew, 16 Dec 2026: Anwar Suljić's profile "in the Croatian language section
+# as well"); the forms stay in English, French, Portuguese and Kiswahili, so no -hr form copies are written.
+IP_EXTRA = [("hr", "Hrvatski", "hr", "-hr")]
+LANGS_IP = LANGS + IP_EXTRA
 HOME = "https://afritechsports.github.io/"
 LETTER = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
 AUTO_KEEP = re.compile(r"^(\S+@\S+\.\S+|https?://\S+|\+?[\d\s()./:–-]+|v\d[\d.]*|[A-Z]{2,4}\d*)$")
@@ -238,12 +242,12 @@ def ip_css(codes):
 def ip_radios(codes):
     return "<!-- afs-radios:start -->" + "".join(
         f'<input type="radio" name="lang" id="l-{c}" class="lr"{" checked" if c == "en" else ""} aria-label="{lab}">'
-        for c, lab, _, _ in LANGS if c in codes) + "<!-- afs-radios:end -->"
+        for c, lab, _, _ in LANGS_IP if c in codes) + "<!-- afs-radios:end -->"
 
 
 def ip_nav(codes):
     return ('<nav class="afs-langs" aria-label="Language" translate="no">' + "".join(
-        f'<label for="l-{c}" lang="{hl}">{lab}</label>' for c, lab, hl, _ in LANGS if c in codes) + "</nav>")
+        f'<label for="l-{c}" lang="{hl}">{lab}</label>' for c, lab, hl, _ in LANGS_IP if c in codes) + "</nav>")
 
 
 def collapse(soup):
@@ -292,7 +296,7 @@ def expand_inplace(html, codes, trs, variants, page):
             sp = frag.new_tag("span", attrs={"class": "L", "data-l": c})
             sp.string = en if c == "en" else trs[c](en)
             if c != "en":
-                sp["lang"] = dict((x, h) for x, _, h, _ in LANGS)[c]
+                sp["lang"] = dict((x, h) for x, _, h, _ in LANGS_IP)[c]
             parts.append(sp)
         if trail:
             parts.append(NavigableString(trail))
@@ -329,7 +333,7 @@ def expand_inplace(html, codes, trs, variants, page):
     out = out[:i] + ip_css(codes).replace("<!-- afs-i18n:end -->", "<script>window.__afsT=function(k){var c=window.__afsLang||\"en\",m=window.__afsD&&window.__afsD[c];return m&&m[k]||k};</script><!-- afs-i18n:end -->") + out[i:]
     b = out.index(">", out.index("<body")) + 1
     out = out[:b] + ip_radios(codes) + out[b:]
-    hl = {c: h for c, _, h, _ in LANGS}
+    hl = {c: h for c, _, h, _ in LANGS_IP}
     js = IP_JS % (json.dumps(codes), json.dumps(titles, ensure_ascii=False), json.dumps({c: hl[c] for c in codes}), HOME)
     js = js.replace("<script id=\"afs-i18n-js\">", "<script id=\"afs-i18n-js\">window.__afsD=" + json.dumps(js_d, ensure_ascii=False) + ";", 1)
     j = out.rfind("</body>")
