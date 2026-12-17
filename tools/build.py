@@ -34,7 +34,8 @@ INPLACE = {
     "scouts/sample-layout/index.html": ALL,
     "analysts/sample-layout/index.html": ALL,
     "forms/index.html": ALL,
-    "anwar-suljic/index.html": ALL,
+    # Anwar Suljić plays in Croatia: his profile is in Croatian too (Andrew, 16 Dec 2026)
+    "anwar-suljic/index.html": ALL + ["hr"],
     # Alen Suljić's Scout CV is in English and French; its own content switches itself, the build only
     # translates the site bar around it.
     "scouts/alen-suljic/index.html": ["en", "fr"],
@@ -89,6 +90,8 @@ def main():
     seen_in_match.apply()
     tables, keep = i18n.load_tables()
     trs = {c: i18n.Tr(c, tables[c], keep) for c in ("fr", "pt", "sw")}
+    hrf = i18n.I18N / "hr.json"
+    trs["hr"] = i18n.Tr("hr", json.loads(hrf.read_text()) if hrf.exists() else {}, keep)
     changed = 0
     generated_out = {g.replace(".html", suf + ".html") for g in GENERATED + LEGACY for c, _, _, suf in i18n.OTHER}
     # 1. site bar on every English or hand-made page (generated copies get theirs from the English source)
