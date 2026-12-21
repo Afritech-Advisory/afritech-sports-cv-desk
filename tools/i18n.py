@@ -26,6 +26,8 @@ OTHER = [l for l in LANGS if l[0] != "en"]
 IP_EXTRA = [("hr", "Hrvatski", "hr", "-hr")]
 LANGS_IP = LANGS + IP_EXTRA
 HOME = "https://afritechsports.github.io/"
+LANG_FOLDERS = {"https://afritech-advisory.github.io/afritech-matchiq/",
+                "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/"}
 LETTER = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
 AUTO_KEEP = re.compile(r"^(\S+@\S+\.\S+|https?://\S+|\+?[\d\s()./:–-]+|v\d[\d.]*|[A-Z]{2,4}\d*)$")
 MONO_ATTRS = ("alt", "title", "aria-label", "placeholder", "data-label")
@@ -308,6 +310,13 @@ def expand_inplace(html, codes, trs, variants, page):
             for c, _, _, suf in OTHER:
                 if c in codes:
                     a[f"data-href-{c}"] = a["href"].replace(".html", suf + ".html")
+    # MatchIQ and the Juniori desk open in the reader's language (both have a copy in every language, Croatian included)
+    for a in soup.find_all("a", href=True):
+        if a["href"] in LANG_FOLDERS:
+            a["data-href-en"] = a["href"]
+            for c in codes:
+                if c != "en":
+                    a[f"data-href-{c}"] = a["href"] + c + "/"
     js_d = {c: {} for c in codes if c != "en"}
     for sc in soup.find_all("script"):
         t = sc.string
