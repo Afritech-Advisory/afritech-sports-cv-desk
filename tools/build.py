@@ -20,7 +20,7 @@ from bs4 import BeautifulSoup, NavigableString
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import sitebar, i18n, dashboards
+import sitebar, i18n, dashboards, brand7
 
 ALL = ["en", "fr", "pt", "sw"]
 # in-place pages and the languages their buttons offer
@@ -59,6 +59,7 @@ def rel(p):
 
 def write(path, html):
     p = ROOT / path
+    html = brand7.apply(html)  # one look on every page, applied last
     old = p.read_text(encoding="utf-8") if p.exists() else None
     if old != html:
         p.write_text(html, encoding="utf-8")

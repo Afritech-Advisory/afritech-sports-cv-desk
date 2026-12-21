@@ -235,7 +235,6 @@ def ip_css(codes):
             '.afs-langs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.afs-langs label{border:1px solid #D6DEE8;background:#E4EAF3;color:#041448;'
             'border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-family:inherit}'
             f"{lab}{{background:#0059AD;color:#fff;border-color:#0059AD}}{focus}{{outline:2px solid #0059AD;outline-offset:3px}}"
-            '@media (prefers-color-scheme:dark){.afs-langs label{background:#16223A;color:#E6EEF7;border-color:#2A3A55}}'
             "</style><!-- afs-i18n:end -->")
 
 
