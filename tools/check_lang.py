@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import i18n, build
 
 STOP = re.compile(r"\b(the|and|your|you|with|this|are|will|from|have|what|when|which|for|only|their|before|after)\b")
-SUFFIX = {"fr": "-fr", "pt": "-ptbr", "sw": "-sw"}
+SUFFIX = {"fr": "-fr", "pt": "-ptbr", "sw": "-sw", "hr": "-hr"}
 
 COLLECT = r"""() => {
   const out = [];
@@ -53,7 +53,7 @@ def views():
             if c != "en":
                 out.append((page, c, f"?lang={c}"))
     for src in build.GENERATED + build.LEGACY:
-        for c in ("fr", "pt", "sw"):
+        for c in ("fr", "pt", "sw") + (("hr",) if src in i18n.HR_FORMS else ()):
             out.append((src.replace(".html", SUFFIX[c] + ".html"), c, ""))
     for d in build.DASHBOARDS:
         for c in ("fr", "pt", "sw"):

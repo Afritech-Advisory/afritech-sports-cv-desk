@@ -901,6 +901,7 @@ obs.observe(document.getElementById('summaryPane'), {attributes:true});
   var T={en:['Inahifadhi…','Imehifadhiwa kwenye simu hii','Rasimu imerejeshwa','Kuhifadhi hakupatikani kwenye kivinjari hiki','Futa majibu yaliyohifadhiwa','Futa majibu yote kwenye simu hii na uanze fomu mpya?'],
          fr:['Enregistrement…','Enregistré sur ce téléphone','Brouillon restauré',"L'enregistrement n'est pas disponible sur ce navigateur",'Effacer les réponses enregistrées','Effacer toutes les réponses sur ce téléphone et commencer un nouveau formulaire ?'],
          pt:['Salvando…','Salvo neste celular','Rascunho restaurado','Salvar não está disponível neste navegador','Apagar respostas salvas','Apagar todas as respostas neste celular e começar um novo formulário?'],
+         sw:['Inahifadhi…', 'Imehifadhiwa kwenye simu hii', 'Rasimu imerejeshwa', 'Kuhifadhi hakupatikani kwenye kivinjari hiki', 'Futa majibu yaliyohifadhiwa', 'Futa majibu yote kwenye simu hii na uanze fomu mpya?'],
          es:['Guardando…','Guardado en este teléfono','Borrador restaurado','Guardar no está disponible en este navegador','Borrar respuestas guardadas','¿Borrar todas las respuestas en este teléfono y empezar un formulario nuevo?']};
   var t=T[lang.slice(0,2)]||T.en, timer=null, status=null, cleared=false;
   function controls(){return Array.prototype.filter.call(document.querySelectorAll('main input, main textarea, main select'),function(el){return !el.closest('template');});}

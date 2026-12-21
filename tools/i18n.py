@@ -21,8 +21,9 @@ I18N = ROOT / "i18n"
 LANGS = [("en", "English", "en", ""), ("fr", "Français", "fr", "-fr"),
          ("pt", "Português (BR)", "pt-BR", "-ptbr"), ("sw", "Kiswahili", "sw", "-sw")]
 OTHER = [l for l in LANGS if l[0] != "en"]
-# Croatian is offered on in-place pages only (Andrew, 16 Dec 2026: Anwar Suljić's profile "in the Croatian language section
-# as well"); the forms stay in English, French, Portuguese and Kiswahili, so no -hr form copies are written.
+# Croatian: the desk pages, Anwar Suljić's profile, and the forms in HR_FORMS (Andrew, 21 Dec 2026: player and scout forms
+# first). The other forms stay in English, French, Portuguese and Kiswahili until their texts are in i18n/hr.json.
+HR_FORMS = {"forms/player.html", "forms/scout.html"}
 IP_EXTRA = [("hr", "Hrvatski", "hr", "-hr")]
 LANGS_IP = LANGS + IP_EXTRA
 HOME = "https://afritechsports.github.io/"
@@ -61,7 +62,7 @@ class Tr:
 
     def __call__(self, text):
         k = norm(text)
-        if not k or not needs(k) or k in self.keep or AUTO_KEEP.match(k):
+        if not k or not needs(k) or k in self.keep or (AUTO_KEEP.match(k) and k not in self.d):  # a table entry wins over the short-capitals rule (SIGN, HOLD, PASS)
             return k
         v = self.d.get(k)
         if v is None and " — " in k:
@@ -115,24 +116,24 @@ def keys(html):
 
 # ---------------------------------------------------------------- form pages (one file per language)
 
-def lang_row(base, code, rel_prefix=""):
+def lang_row(base, code, src=""):
     """The language row under the site bar on form pages."""
     links = []
-    for c, label, hl, suf in LANGS:
+    for c, label, hl, suf in (LANGS_IP if src in HR_FORMS else LANGS):
         href = f"{base}{suf}.html"
         links.append(f'<a href="{href}" hreflang="{hl}" lang="{hl}"{" class=on aria-current=true" if c == code else ""}>{label}</a>')
-    nav_label = {"en": "Language", "fr": "Langue", "pt": "Idioma", "sw": "Lugha"}[code]
+    nav_label = {"en": "Language", "fr": "Langue", "pt": "Idioma", "sw": "Lugha", "hr": "Jezik"}[code]
     return ('<!-- afs-lang:start --><style id="afs-lang-css">.afs-lang{background:#041448;font:600 14px/1 Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;'
             'text-align:center;padding:6px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.afs-lang a{color:#C9D6E6;text-decoration:none;padding:9px 10px;'
             'border-radius:8px;display:inline-flex;align-items:center;min-height:40px}.afs-lang a.on{background:#7DB8F2;color:#041448}@media print{.afs-lang{display:none}}</style>'
             f'<nav class="afs-lang" translate="no" aria-label="{nav_label}">' + "".join(links) + "</nav><!-- afs-lang:end -->")
 
 
-def add_lang_row(html, base, code):
+def add_lang_row(html, base, code, src=""):
     html = re.sub(r"<!-- afs-lang:start -->.*?<!-- afs-lang:end -->", "", html, flags=re.S)
     i = html.find("<!-- afs-bar:end -->")
     i = (i + len("<!-- afs-bar:end -->")) if i >= 0 else html.index(">", html.index("<body")) + 1
-    return html[:i] + lang_row(base, code) + html[i:]
+    return html[:i] + lang_row(base, code, src) + html[i:]
 
 
 def has_variant(page, href, variants):
@@ -146,8 +147,8 @@ def has_variant(page, href, variants):
 
 def translate_mono(html, code, tr, js_map, base, variants, page):
     """English form -> one language. variants: repo-relative paths of English forms that have language copies."""
-    hl = dict((c, h) for c, _, h, _ in LANGS)[code]
-    suf = dict((c, s) for c, _, _, s in LANGS)[code]
+    hl = dict((c, h) for c, _, h, _ in LANGS_IP)[code]
+    suf = dict((c, s) for c, _, _, s in LANGS_IP)[code]
     soup = BeautifulSoup(html, "html.parser")
     for s in list(texts(soup)):
         lead = s[: len(s) - len(s.lstrip())]
@@ -183,7 +184,7 @@ def translate_mono(html, code, tr, js_map, base, variants, page):
             sc.string = t
     out = str(soup)
     out = re.sub(r'<html lang="[^"]*"', f'<html lang="{hl}"', out, count=1)
-    out = add_lang_row(out, base, code)
+    out = add_lang_row(out, base, code, page)
     return out
 
 
@@ -201,6 +202,8 @@ def translate_js(t, tr, js_map):
         k = norm(body)
         if k != body or not needs(k):
             return m.group(0)
+        if m.string[m.end():m.end() + 1] == ":" and m.string[:m.start()].rstrip()[-1:] in "{,":
+            return m.group(0)  # a script's own key ("years": ...), never text the reader sees
         v = tr.d.get(k)
         if v is None and " — " in k and all(p in tr.d for p in k.split(" — ")):
             v = " — ".join(tr.d[p] for p in k.split(" — "))
@@ -310,6 +313,8 @@ def expand_inplace(html, codes, trs, variants, page):
             for c, _, _, suf in OTHER:
                 if c in codes:
                     a[f"data-href-{c}"] = a["href"].replace(".html", suf + ".html")
+            if "hr" in codes and has_variant(page, a["href"], HR_FORMS):
+                a["data-href-hr"] = a["href"].replace(".html", "-hr.html")
     # MatchIQ and the Juniori desk open in the reader's language (both have a copy in every language, Croatian included)
     for a in soup.find_all("a", href=True):
         if a["href"] in LANG_FOLDERS:
