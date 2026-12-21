@@ -94,7 +94,7 @@ def main():
     trs = {c: i18n.Tr(c, tables[c], keep) for c in ("fr", "pt", "sw")}
     hrf = i18n.I18N / "hr.json"
     tables["hr"] = json.loads(hrf.read_text()) if hrf.exists() else {}
-    trs["hr"] = i18n.Tr("hr", tables["hr"], keep - set(tables["hr"]))  # SIGN, HOLD and PASS are translated in Croatian
+    trs["hr"] = i18n.Tr("hr", tables["hr"], keep)
     changed = 0
     generated_out = {g.replace(".html", suf + ".html") for g in GENERATED + LEGACY for c, _, _, suf in i18n.OTHER} | {g.replace(".html", "-hr.html") for g in i18n.HR_FORMS}
     # 1. site bar on every English or hand-made page (generated copies get theirs from the English source)

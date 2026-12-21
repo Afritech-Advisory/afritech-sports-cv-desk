@@ -62,7 +62,7 @@ class Tr:
 
     def __call__(self, text):
         k = norm(text)
-        if not k or not needs(k) or k in self.keep or AUTO_KEEP.match(k):
+        if not k or not needs(k) or k in self.keep or (AUTO_KEEP.match(k) and k not in self.d):  # a table entry wins over the short-capitals rule (SIGN, HOLD, PASS)
             return k
         v = self.d.get(k)
         if v is None and " — " in k:
