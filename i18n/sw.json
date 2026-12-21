@@ -2859,7 +2859,9 @@
   "'Scout Assessment - '": "'Tathmini ya Skauti - '",
   "'Scout CV - '": "'CV ya Skauti - '",
   "<h3>Cover</h3>": "<h3>Jalada</h3>",
-  "pct + '% complete'": "pct + '% imekamilika'"
+  "pct + '% complete'": "pct + '% imekamilika'",
+  "\"Not applicable (minor)\"": "\"Haihusiki (mtoto)\"",
+  "         es:['Guardando…'": "         sw:['Inahifadhi…', 'Imehifadhiwa kwenye simu hii', 'Rasimu imerejeshwa', 'Kuhifadhi hakupatikani kwenye kivinjari hiki', 'Futa majibu yaliyohifadhiwa', 'Futa majibu yote kwenye simu hii na uanze fomu mpya?'],\n         es:['Guardando…'"
  },
  "a call the scout got wrong, and what they learned": "uamuzi ambao skauti alikosea, na alichojifunza",
  "add more on a continuation sheet if needed)": "ongeza zaidi kwenye karatasi ya ziada ikihitajika)",

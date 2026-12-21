@@ -93,9 +93,10 @@ def main():
     tables, keep = i18n.load_tables()
     trs = {c: i18n.Tr(c, tables[c], keep) for c in ("fr", "pt", "sw")}
     hrf = i18n.I18N / "hr.json"
-    trs["hr"] = i18n.Tr("hr", json.loads(hrf.read_text()) if hrf.exists() else {}, keep)
+    tables["hr"] = json.loads(hrf.read_text()) if hrf.exists() else {}
+    trs["hr"] = i18n.Tr("hr", tables["hr"], keep)
     changed = 0
-    generated_out = {g.replace(".html", suf + ".html") for g in GENERATED + LEGACY for c, _, _, suf in i18n.OTHER}
+    generated_out = {g.replace(".html", suf + ".html") for g in GENERATED + LEGACY for c, _, _, suf in i18n.OTHER} | {g.replace(".html", "-hr.html") for g in i18n.HR_FORMS}
     # 1. site bar on every English or hand-made page (generated copies get theirs from the English source)
     for f in sorted(ROOT.rglob("*.html")):
         r = rel(f)
@@ -113,13 +114,13 @@ def main():
         html = sitebar.inject((ROOT / src).read_text(encoding="utf-8"), "cv", "cv")
         base = pathlib.PurePosixPath(src).stem
         # the English form gets the language row too
-        changed += write(src, i18n.add_lang_row(html, base, "en"))
-        for c, _, _, suf in i18n.OTHER:
+        changed += write(src, i18n.add_lang_row(html, base, "en", src))
+        for c, _, _, suf in i18n.OTHER + (i18n.IP_EXTRA if src in i18n.HR_FORMS else []):
             out = src.replace(".html", suf + ".html")
             if out in hand_made():
                 hm = sitebar.inject((ROOT / out).read_text(encoding="utf-8"), "cv", "cv")
                 hm = translate_bar(hm, trs[c])
-                changed += write(out, i18n.add_lang_row(hm, base, c))
+                changed += write(out, i18n.add_lang_row(hm, base, c, src))
                 continue
             changed += write(out, i18n.translate_mono(html, c, trs[c], js_map(tables, c), base, VARIANTS, src))
     # 4. dashboards
