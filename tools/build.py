@@ -25,11 +25,11 @@ import sitebar, i18n, dashboards, brand7
 ALL = ["en", "fr", "pt", "sw"]
 # in-place pages and the languages their buttons offer
 INPLACE = {
-    "index.html": ALL,
-    "players/index.html": ALL,
-    "coaches/index.html": ALL,
-    "scouts/index.html": ALL,
-    "analysts/index.html": ALL,
+    "index.html": ALL + ["hr"],
+    "players/index.html": ALL + ["hr"],
+    "coaches/index.html": ALL + ["hr"],
+    "scouts/index.html": ALL + ["hr"],
+    "analysts/index.html": ALL + ["hr"],
     "coaches/sample-layout/index.html": ALL,
     "scouts/sample-layout/index.html": ALL,
     "analysts/sample-layout/index.html": ALL,
