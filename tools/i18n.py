@@ -21,9 +21,11 @@ I18N = ROOT / "i18n"
 LANGS = [("en", "English", "en", ""), ("fr", "Français", "fr", "-fr"),
          ("pt", "Português (BR)", "pt-BR", "-ptbr"), ("sw", "Kiswahili", "sw", "-sw")]
 OTHER = [l for l in LANGS if l[0] != "en"]
-# Croatian: the desk pages, Anwar Suljić's profile, and the forms in HR_FORMS (Andrew, 21 Dec 2026: player and scout forms
-# first). The other forms stay in English, French, Portuguese and Kiswahili until their texts are in i18n/hr.json.
-HR_FORMS = {"forms/player.html", "forms/scout.html"}
+# Croatian: the desk pages, Anwar Suljić's profile, and the forms in HR_FORMS (all ten; Andrew, 21 Dec 2026).
+# A new form joins once its texts are in i18n/hr.json.
+HR_FORMS = {"forms/player.html", "forms/scout.html", "forms/coach.html", "forms/coach-hire.html",
+            "coaches/coach-cv.html", "coaches/coach-assessment.html", "scouts/scout-cv.html", "scouts/scout-assessment.html",
+            "analysts/analyst-cv.html", "analysts/analyst-assessment.html"}
 IP_EXTRA = [("hr", "Hrvatski", "hr", "-hr")]
 LANGS_IP = LANGS + IP_EXTRA
 HOME = "https://afritechsports.github.io/"
