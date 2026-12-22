@@ -52,7 +52,7 @@ LEGACY = ["forms/player.html", "forms/scout.html", "forms/coach.html", "forms/co
 DASHBOARDS = ["forms/player-dashboard.html", "forms/scout-dashboard.html", "forms/coach-dashboard.html"]
 # pages that switch their own content (no per-language copies written) and English-only pages, for sitemap.xml
 OWN_LANGS = ["scouts/alen-suljic/index.html"]
-SINGLE = ["scouts/alen-suljic/", "jackson-dwanga/", "jackson-dwanga/cv.html", "mohammed-bajaber/", "mohammed-bajaber/cv.html", "seb-fisher/", "seb-fisher/cv.html"]
+SINGLE = []
 TRS = {}
 # pages with no translation (published English CVs and player profiles): site bar only
 VARIANTS = set(GENERATED) | set(LEGACY)

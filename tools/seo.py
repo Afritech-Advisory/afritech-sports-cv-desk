@@ -129,6 +129,134 @@ def copy_html(en_html, page, c, codes, meta, inplace, trs):
                        + alternates({k: page_url(page, k) for k in codes}))
 
 
+def profile_row(page, c):
+    """English / Hrvatski row under the site bar of a player profile."""
+    row = i18n.lang_row("x", c)
+    links = "".join(f'<a href="{h}" hreflang="{k}" lang="{k}"{" class=on aria-current=true" if k == c else ""}>{NAMES[k]}</a>'
+                    for k, h in (("en", i18n.profile_href(page, page, False)), ("hr", i18n.PROFILES[page])))
+    return re.sub(r"(<nav [^>]*>).*?(</nav>)", lambda m: m.group(1) + links + m.group(2), row, count=1, flags=re.S)
+
+
+ENGLISH = re.compile(r"\b(the|and|with|for|from|after|on|in|to|of|at|as|why|who)\b", re.I)
+# the evidence panel looks its texts up by their English name, so Croatian is put in as it is shown
+SHOWN = [("esc(name)", "esc(HRT(name))"), ("esc(d.c)", "esc(HRT(d.c))"), ("esc(d.dom)", "esc(HRT(d.dom))"), ("esc(d.e)", "esc(HRT(d.e))"),
+         ("(d.g||'Next review')", "(d.g||HRT('Next review'))")]
+
+
+# words that mean something else on one page: a winning goal, a spoken language
+HERE = {"seb-fisher/index.html": {"Winner": "Pobj. gol"}, "scouts/alen-suljic/index.html": {"English": "Engleski"}}
+
+
+def profile_copy(en_html, page, tr, inplace):
+    """The Croatian copy of an English-only profile. Titles of newspaper sources stay as published."""
+    own = page.startswith("scouts/")  # Alen's page holds English and French side by side; the Croatian copy is made from the English
+    if own:
+        en_html = re.sub(r'<script id="afs-i18n-js">.*?</script>', "", en_html, flags=re.S)
+        msgs = {w: tr(w) for w in ("Copy email", "Copied", "Selected: copy it")}
+        a, b = "<script>window.__afsT=function", "document.documentElement.lang=k;document.title=titles[k];"
+        assert en_html.count(a) == 1 and en_html.count(b) == 1
+        en_html = en_html.replace(a, '<script>window.__afsLang="hr";window.__afsD=' + json.dumps({"hr": msgs}, ensure_ascii=False) + ";window.__afsT=function").replace(b, "")
+    soup = BeautifulSoup(en_html, "html.parser")
+    if own:
+        for el in soup.select(".pg-fr, #l-fr, span.L[data-l=fr]"):
+            el.decompose()
+        for el in soup.select("span.L[data-l=en]"):
+            el.unwrap()
+        for el in soup.select(".pg-en"):
+            el["lang"] = "hr"
+            del el["data-i18n"]
+        for nav in soup.select("nav.cv-langs"):
+            nav.clear()
+            for c, u in (("en", "./?lang=en"), ("fr", "./?lang=fr"), ("hr", "hr.html")):
+                a = soup.new_tag("a", href=u, lang=c, hreflang=c)
+                a.string = NAMES[c]
+                if c == "hr":
+                    a["class"], a["aria-current"] = "on", "page"
+                nav.append(a)
+        soup = BeautifulSoup(str(soup), "html.parser")  # join the texts left split by the unwrapping
+    for s in list(i18n.texts(soup)):
+        if s.find_parent("nav", class_="cv-langs"):
+            continue
+        k = i18n.norm(s)
+        lead, trail = s[: len(s) - len(s.lstrip())], s[len(s.rstrip()):]
+        v = HERE.get(page, {}).get(k) or tr(k)
+        if v == k and ENGLISH.search(k) and s.parent.name not in ("title",):
+            s.parent["translate"], s.parent["lang"] = "no", "en"  # an English source title, marked as such
+        s.replace_with(lead + v + trail)
+    for el in soup.find_all(True):
+        for a in ("alt", "title", "aria-label", "placeholder"):
+            if el.has_attr(a) and i18n.needs(el[a]):
+                el[a] = tr(i18n.norm(el[a]))
+    here = posixpath.dirname(page)
+    for a in soup.find_all("a", href=True):
+        if a.find_parent("nav", class_="cv-langs"):
+            continue
+        for k in [k for k in a.attrs if k.startswith("data-href-")]:
+            del a[k]
+        h = a["href"]
+        t = i18n.profile_target(page, h)
+        if t:
+            a["href"] = i18n.profile_href(page, t, True) + ("#" + h.split("#")[1] if "#" in h else "")
+        elif h.startswith(i18n.HOME):
+            a["href"] = i18n.add_param(h, "lang", "hr")
+        elif h in i18n.LANG_FOLDERS:
+            a["href"] = h + "hr/"
+        elif h == SITE:
+            a["href"] = SITE + "hr.html"
+        elif not re.match(r"^(https?:|mailto:|tel:|#|data:|javascript:)", h):
+            p = re.split(r"[?#]", h)[0]
+            q = posixpath.normpath(posixpath.join(here, p))
+            q = "index.html" if q == "." else q if q.endswith(".html") else q + "/index.html"
+            if q in inplace and "hr" in inplace[q]:
+                a["href"] = posixpath.relpath(posixpath.join(posixpath.dirname(q), "hr.html"), here)
+    for sc in soup.find_all("script"):
+        t = sc.string
+        if not t or "afs-bar" in t:
+            continue
+        if "var EV = " in t:
+            ev = json.JSONDecoder().raw_decode(t[t.index("var EV = ") + 9:])[0]
+            words = set(ev) | {str(v[k]) for v in ev.values() for k in ("dom", "c", "e")} | {"Next review"}
+            t = "var HRT=(function(m){return function(s){return m[s]||s}})(" + json.dumps({w: tr(w) for w in sorted(words)}, ensure_ascii=False) + ");" + t
+            for a, b in SHOWN:
+                assert t.count(a) == 1, a
+                t = t.replace(a, b)
+        for w in ("Tap to replay", "Copied", "Copy email", "Selected: copy it", "Selected. Press copy on your keyboard."):
+            t = t.replace(f"'{w}'", f"'{tr(w)}'")
+        sc.string = t
+    out = str(soup)
+    return re.sub(r'<html(?: lang="[^"]*")?', '<html lang="hr"', out, count=1)
+
+
+def profiles(build, seo, copies):
+    out, rows = 0, []
+    tr = build.TRS["hr"]
+    for page, name in i18n.PROFILES.items():
+        h = clean((ROOT / page).read_text(encoding="utf-8"))
+        h = re.sub(r"<!-- afs-lang:start -->.*?<!-- afs-lang:end -->", "", h, flags=re.S)
+        own = page.startswith("scouts/")
+        if own:
+            h = re.sub(r'<link(?=[^>]*rel="alternate")(?=[^>]*hreflang)[^>]*>', "", h)
+            h = re.sub(r'<a class="to-hr".*?</a>|<style id="cv-langs-a">.*?</style>', "", h)
+            h = re.sub(r'(<nav [^>]*class="langs cv-langs"[^>]*>.*?)(</nav>)', r'\1<a class="to-hr" href="hr.html" hreflang="hr" lang="hr">Hrvatski</a>\2', h, flags=re.S)
+            css = re.search(r"\.(?:cv-)?langs label\{([^}]*)\}", h).group(1)
+            h = h.replace("</head>", "<style id=\"cv-langs-a\">.cv-langs a{" + css + ";text-decoration:none}.cv-langs a.on{background:var(--teal,#0059AD);border-color:var(--teal,#0059AD)}</style></head>", 1)
+        urls = {"en": SITE + (folder(page) if page.endswith("index.html") else page), "hr": SITE + posixpath.dirname(page) + "/" + name}
+        for c, f in (("en", page), ("hr", posixpath.dirname(page) + "/" + name)):
+            v = h if c == "en" else profile_copy(h, page, tr, copies)
+            if not own:
+                i = v.index("<!-- afs-bar:end -->") + len("<!-- afs-bar:end -->")
+                v = v[:i] + profile_row(page, c) + v[i:]
+            t, d = seo[page][c]
+            v = re.sub(r"<title>.*?</title>", lambda _: f"<title>{E(t)}</title>", v, count=1, flags=re.S)
+            v = drop_meta(v, "description", "og:title", "og:description", "og:url", "og:locale")
+            v = add_head(v, f'<meta name="description" content="{E(d)}"/><meta property="og:title" content="{E(t)}"/>'
+                         f'<meta property="og:description" content="{E(d)}"/><meta property="og:url" content="{urls[c]}"/>'
+                         f'<meta property="og:locale" content="{OG[c]}"/><link rel="canonical" href="{urls[c]}"/>' + alternates(urls))
+            out += build.write(f, v)
+        rows.append(urls)
+    return out, rows
+
+
 def form_text(h):
     """Title and one-line description of a form, from its own heading and introduction."""
     soup = BeautifulSoup(h[h.find("<body"):], "html.parser")
@@ -197,6 +325,8 @@ def main(build):
                                f'<meta property="og:description" content="{E(d)}"/><meta property="og:url" content="{urls[c]}"/>'
                                f'<meta property="og:locale" content="{OG[c]}"/><link rel="canonical" href="{urls[c]}"/>' + alternates(urls)))
         rows.append(urls)
+    n, more = profiles(build, seo, copies)
+    out, rows = out + n, rows + more
     xs = []
     for urls in rows:
         alt = "".join(f'<xhtml:link rel="alternate" hreflang="{HL[c]}" href="{u}"/>' for c, u in urls.items()) + \
@@ -214,4 +344,5 @@ def main(build):
 
 def copy_files(build):
     """Language copies this module writes; the rest of the build leaves them alone."""
-    return {folder(p) + c + ".html" for p, codes in build.INPLACE.items() if p not in build.OWN_LANGS for c in codes if c != "en"}
+    return {folder(p) + c + ".html" for p, codes in build.INPLACE.items() if p not in build.OWN_LANGS for c in codes if c != "en"} | \
+        {posixpath.dirname(p) + "/" + n for p, n in i18n.PROFILES.items()}

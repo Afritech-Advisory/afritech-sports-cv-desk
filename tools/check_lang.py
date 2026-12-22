@@ -59,6 +59,7 @@ def views():
     for page, codes in build.INPLACE.items():
         if page not in build.OWN_LANGS:
             out += [(page[: -len("index.html")] + c + ".html", c, "") for c in codes if c != "en"]
+    out += [(p.rsplit("/", 1)[0] + "/" + n, "hr", "") for p, n in i18n.PROFILES.items()]
     for d in build.DASHBOARDS:
         for c in ("fr", "pt", "sw", "hr"):
             out.append((d, c, f"?lang={c}"))
@@ -67,7 +68,7 @@ def views():
 
 def english_keys():
     keys = set()
-    for page in list(build.INPLACE) + build.GENERATED + build.LEGACY:
+    for page in list(build.INPLACE) + build.GENERATED + build.LEGACY + list(i18n.PROFILES):
         html = (ROOT / page).read_text(encoding="utf-8")
         html = re.sub(r'<span class="L" data-l="(?:fr|pt|sw|hr)"[^>]*>.*?</span>', "", html, flags=re.S)
         keys.update(i18n.keys(html))

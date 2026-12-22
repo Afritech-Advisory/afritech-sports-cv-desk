@@ -26,6 +26,11 @@ OTHER = [l for l in LANGS if l[0] != "en"]
 HR_FORMS = {"forms/player.html", "forms/scout.html", "forms/coach.html", "forms/coach-hire.html",
             "coaches/coach-cv.html", "coaches/coach-assessment.html", "scouts/scout-cv.html", "scouts/scout-assessment.html",
             "analysts/analyst-cv.html", "analysts/analyst-assessment.html"}
+# Published player profiles written in English only: the build adds a Croatian copy (tools/seo.py, profile_copy)
+PROFILES = {"jackson-dwanga/index.html": "hr.html", "jackson-dwanga/cv.html": "cv-hr.html",
+            "mohammed-bajaber/index.html": "hr.html", "mohammed-bajaber/cv.html": "cv-hr.html",
+            "seb-fisher/index.html": "hr.html", "seb-fisher/cv.html": "cv-hr.html",
+            "scouts/alen-suljic/index.html": "hr.html"}
 IP_EXTRA = [("hr", "Hrvatski", "hr", "-hr")]
 LANGS_IP = LANGS + IP_EXTRA
 HOME = "https://afritechsports.github.io/"
@@ -268,6 +273,24 @@ def collapse(soup):
         sp.replace_with(NavigableString(sp.get_text()))
 
 
+def profile_target(page, href):
+    """The English profile page a link opens, or None."""
+    import posixpath
+    h = re.split(r"[?#]", href)[0]
+    if not h or re.match(r"^(https?:|mailto:|tel:|data:|javascript:)", h):
+        return None
+    t = posixpath.normpath(posixpath.join(posixpath.dirname(page), h))
+    t = t if t.endswith(".html") else ("" if t == "." else t + "/") + "index.html"
+    return t if t in PROFILES else None
+
+
+def profile_href(page, target, hr):
+    import posixpath
+    d = posixpath.relpath(posixpath.dirname(target), posixpath.dirname(page) or ".")
+    f = PROFILES[target] if hr else ("" if target.endswith("index.html") else "cv.html")
+    return ("" if d == "." else d + "/") + f or "./"
+
+
 def expand_inplace(html, codes, trs, variants, page):
     """English in-place page -> page with a span per language for every visible text."""
     html = re.sub(r"<!-- afs-(?:i18n|radios):start -->.*?<!-- afs-(?:i18n|radios):end -->", "", html, flags=re.S)
@@ -318,6 +341,10 @@ def expand_inplace(html, codes, trs, variants, page):
                     a[f"data-href-{c}"] = a["href"].replace(".html", suf + ".html")
             if "hr" in codes and has_variant(page, a["href"], HR_FORMS):
                 a["data-href-hr"] = a["href"].replace(".html", "-hr.html")
+        t = profile_target(page, a["href"])
+        if t and "hr" in codes:
+            for c in codes:
+                a[f"data-href-{c}"] = profile_href(page, t, c == "hr") + ("?lang=fr" if c == "fr" and t.startswith("scouts/") else "")
     # MatchIQ and the Juniori desk open in the reader's language (both have a copy in every language, Croatian included)
     for a in soup.find_all("a", href=True):
         if a["href"] in LANG_FOLDERS:
