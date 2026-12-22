@@ -8,7 +8,7 @@ Live: https://afritech-advisory.github.io/afritech-sports-cv-desk/
 
 ## Languages
 
-Every page is in English, Français, Kiswahili and Português (BR). The five desk pages and Anwar Suljić's profile are in Hrvatski too (`i18n/hr.json`), and so are the player and scout forms (`forms/player-hr.html`, `forms/scout-hr.html`; listed in `HR_FORMS` in `tools/i18n.py`). The other forms are not yet, so their Croatian buttons say the form is in English. Names (people, clubs, Afritech Sports, MatchIQ, WhatsApp, LinkedIn), the email address and the phone number stay as written.
+Every page is in English, Français, Kiswahili and Português (BR). The five desk pages and Anwar Suljić's profile are in Hrvatski too (`i18n/hr.json`), and so are all ten forms (`-hr.html`, listed in `HR_FORMS` in `tools/i18n.py`). The form dashboards, the sample layouts and the fillable PDFs are not in Croatian. Names (people, clubs, Afritech Sports, MatchIQ, WhatsApp, LinkedIn), the email address and the phone number stay as written.
 
 - Desk pages and sample layouts switch language in place with the language buttons (or `?lang=fr|pt|sw`).
 - Coach, scout and analyst forms, and the player, scout and coach forms in `/forms`, have `-fr`, `-ptbr` and `-sw` copies made by the build from the English form. The Kiswahili fillable PDFs are made from the English PDFs.
