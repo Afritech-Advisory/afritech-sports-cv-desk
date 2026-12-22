@@ -1,0 +1,200 @@
+{
+ "index.html": {
+  "en": [
+   "Afritech Sports CV Desk | Football CVs for players, coaches, scouts and analysts",
+   "Football CVs for players, coaches, scouts and analysts, built and reviewed by Afritech Sports. Pick your desk and fill in the form on your phone."
+  ],
+  "fr": [
+   "Bureau CV Afritech Sports | CV football pour joueurs, entraîneurs, recruteurs et analystes",
+   "Des CV de football pour joueurs, entraîneurs, recruteurs et analystes, réalisés et relus par Afritech Sports. Choisissez votre bureau et remplissez le formulaire sur votre téléphone."
+  ],
+  "pt": [
+   "Central de CV Afritech Sports | Currículos de futebol para jogadores, treinadores, olheiros e analistas",
+   "Currículos de futebol para jogadores, treinadores, olheiros e analistas, feitos e revisados pela Afritech Sports. Escolha sua central e preencha o formulário no celular."
+  ],
+  "sw": [
+   "Dawati la CV la Afritech Sports | CV za soka za wachezaji, makocha, maskauti na wachambuzi",
+   "CV za soka za wachezaji, makocha, maskauti na wachambuzi, zinazoandaliwa na kukaguliwa na Afritech Sports. Chagua dawati lako na ujaze fomu kwenye simu yako."
+  ],
+  "hr": [
+   "Afritech Sports CV desk | Nogometni CV za igrače, trenere, skaute i analitičare",
+   "Nogometni životopisi za igrače, trenere, skaute i analitičare, koje izrađuje i pregledava Afritech Sports. Odaberite svoj desk i ispunite obrazac na mobitelu."
+  ]
+ },
+ "players/index.html": {
+  "en": [
+   "Player CV Desk | Football player CVs and scouting dashboards | Afritech Sports",
+   "Tell us about a player, and see the Player CVs built to the Afritech Sports standard."
+  ],
+  "fr": [
+   "Bureau CV Joueur | CV de joueurs de football et tableaux de bord | Afritech Sports",
+   "Parlez-nous d’un joueur et découvrez les CV Joueur réalisés selon la norme Afritech Sports."
+  ],
+  "pt": [
+   "Central de CV do Jogador | Currículos de jogadores de futebol | Afritech Sports",
+   "Conte sobre um jogador e veja os CVs de jogador feitos no padrão Afritech Sports."
+  ],
+  "sw": [
+   "Dawati la CV ya Mchezaji | CV za wachezaji wa soka | Afritech Sports",
+   "Tuambie kuhusu mchezaji, na uone CV za wachezaji zilizoandaliwa kwa kiwango cha Afritech Sports."
+  ],
+  "hr": [
+   "CV desk za igrače | Nogometni CV igrača i skautski profili | Afritech Sports",
+   "Recite nam o igraču i pogledajte nogometne životopise igrača izrađene prema standardu Afritech Sportsa."
+  ]
+ },
+ "coaches/index.html": {
+  "en": [
+   "Coach CV Desk | Football coach CVs and coach assessment | Afritech Sports",
+   "For football coaches and anyone choosing a coach: fill in a form and Afritech Sports builds a Coach CV to our standard."
+  ],
+  "fr": [
+   "Bureau CV Entraîneur | CV d’entraîneurs de football et évaluation | Afritech Sports",
+   "Pour les entraîneurs de football et ceux qui en choisissent un : remplissez un formulaire et Afritech Sports réalise un CV Entraîneur selon notre norme."
+  ],
+  "pt": [
+   "Central de CV do Treinador | Currículo e avaliação de treinadores de futebol | Afritech Sports",
+   "Para treinadores de futebol e quem escolhe um treinador: preencha um formulário e a Afritech Sports monta um CV de treinador no nosso padrão."
+  ],
+  "sw": [
+   "Dawati la CV ya Kocha | CV na tathmini ya makocha wa soka | Afritech Sports",
+   "Kwa makocha wa soka na yeyote anayechagua kocha: jaza fomu na Afritech Sports itaandaa CV ya Kocha kwa kiwango chetu."
+  ],
+  "hr": [
+   "CV desk za trenere | Nogometni CV trenera i procjena trenera | Afritech Sports",
+   "Za nogometne trenere i sve koji biraju trenera: ispunite obrazac i Afritech Sports izrađuje CV trenera prema našem standardu."
+  ]
+ },
+ "scouts/index.html": {
+  "en": [
+   "Scout CV Desk | Football scout CVs and scout checks | Afritech Sports",
+   "For football scouts and anyone choosing or checking a scout: fill in a form and Afritech Sports builds a Scout CV to our standard."
+  ],
+  "fr": [
+   "Bureau CV Recruteur | CV de recruteurs de football et vérification | Afritech Sports",
+   "Pour les recruteurs de football et ceux qui en choisissent ou en vérifient un : remplissez un formulaire et Afritech Sports réalise un CV Recruteur selon notre norme."
+  ],
+  "pt": [
+   "Central de CV do Olheiro | Currículo e verificação de olheiros de futebol | Afritech Sports",
+   "Para olheiros de futebol e quem escolhe ou verifica um olheiro: preencha um formulário e a Afritech Sports monta um CV de olheiro no nosso padrão."
+  ],
+  "sw": [
+   "Dawati la CV ya Skauti | CV na uhakiki wa maskauti wa soka | Afritech Sports",
+   "Kwa maskauti wa soka na yeyote anayechagua au kuhakiki skauti: jaza fomu na Afritech Sports itaandaa CV ya Skauti kwa kiwango chetu."
+  ],
+  "hr": [
+   "CV desk za skaute | Nogometni CV skauta i provjera skauta | Afritech Sports",
+   "Za nogometne skaute i sve koji biraju ili provjeravaju skauta: ispunite obrazac i Afritech Sports izrađuje CV skauta prema našem standardu."
+  ]
+ },
+ "analysts/index.html": {
+  "en": [
+   "Analyst CV Desk | Football analyst CVs and analyst assessment | Afritech Sports",
+   "For football analysts and anyone hiring one: fill in a form and Afritech Sports builds an Analyst CV to our standard."
+  ],
+  "fr": [
+   "Bureau CV Analyste | CV d’analystes de football et évaluation | Afritech Sports",
+   "Pour les analystes de football et ceux qui en recrutent un : remplissez un formulaire et Afritech Sports réalise un CV Analyste selon notre norme."
+  ],
+  "pt": [
+   "Central de CV do Analista | Currículo e avaliação de analistas de futebol | Afritech Sports",
+   "Para analistas de futebol e quem contrata um: preencha um formulário e a Afritech Sports monta um CV de analista no nosso padrão."
+  ],
+  "sw": [
+   "Dawati la CV ya Mchambuzi | CV na tathmini ya wachambuzi wa soka | Afritech Sports",
+   "Kwa wachambuzi wa soka na yeyote anayeajiri mchambuzi: jaza fomu na Afritech Sports itaandaa CV ya Mchambuzi kwa kiwango chetu."
+  ],
+  "hr": [
+   "CV desk za analitičare | Nogometni CV analitičara i procjena | Afritech Sports",
+   "Za nogometne analitičare i sve koji ih zapošljavaju: ispunite obrazac i Afritech Sports izrađuje CV analitičara prema našem standardu."
+  ]
+ },
+ "forms/index.html": {
+  "en": [
+   "Football recruitment forms for players, scouts and coaches | Afritech Sports",
+   "Football recruitment forms from Afritech Sports for players and parents, scouts and FIFA agents, and coaches. Fill in on your phone or as a PDF."
+  ],
+  "fr": [
+   "Formulaires de recrutement football pour joueurs, recruteurs et entraîneurs | Afritech Sports",
+   "Les formulaires de recrutement d’Afritech Sports pour joueurs et parents, recruteurs et agents FIFA, et entraîneurs. À remplir sur téléphone ou en PDF."
+  ],
+  "pt": [
+   "Formulários de recrutamento de futebol para jogadores, olheiros e treinadores | Afritech Sports",
+   "Formulários de recrutamento da Afritech Sports para jogadores e responsáveis, olheiros e agentes FIFA, e treinadores. Preencha no celular ou em PDF."
+  ],
+  "sw": [
+   "Fomu za usajili wa soka kwa wachezaji, maskauti na makocha | Afritech Sports",
+   "Fomu za usajili za Afritech Sports kwa wachezaji na wazazi, maskauti na mawakala wa FIFA, na makocha. Jaza kwenye simu au kama PDF."
+  ],
+  "hr": [
+   "Nogometni obrasci za igrače, skaute i trenere | Afritech Sports",
+   "Obrasci Afritech Sportsa za igrače i roditelje, skaute i FIFA agente te trenere. Ispunite na mobitelu ili kao PDF."
+  ]
+ },
+ "amini-nshimirimana/index.html": {
+  "en": [
+   "Amini Nshimirimana | Player CV, Burundi U20 captain | Afritech Sports",
+   "Burundi's U20 captain and CECAFA U20 group-stage top scorer, with two double-figure league seasons."
+  ],
+  "fr": [
+   "Amini Nshimirimana | CV Joueur, capitaine du Burundi U20 | Afritech Sports",
+   "Capitaine du Burundi U20 et meilleur buteur de la phase de groupes du CECAFA U20, avec deux saisons de championnat à plus de dix buts."
+  ],
+  "pt": [
+   "Amini Nshimirimana | CV do jogador, capitão do Burundi sub-20 | Afritech Sports",
+   "Capitão do Burundi sub-20 e artilheiro da fase de grupos do CECAFA sub-20, com duas temporadas de liga com dez ou mais gols."
+  ],
+  "sw": [
+   "Amini Nshimirimana | CV ya mchezaji, nahodha wa Burundi U20 | Afritech Sports",
+   "Nahodha wa Burundi U20 na mfungaji bora wa hatua ya makundi ya CECAFA U20, mwenye misimu miwili ya ligi ya mabao kumi au zaidi."
+  ],
+  "hr": [
+   "Amini Nshimirimana | CV igrača, kapetan U20 Burundija | Afritech Sports",
+   "Kapetan U20 reprezentacije Burundija i najbolji strijelac grupne faze CECAFA U20, s dvije dvoznamenkaste ligaške sezone."
+  ]
+ },
+ "anwar-suljic/index.html": {
+  "en": [
+   "Anwar Suljić | Match profile | Afritech Sports",
+   "Anwar Suljić, right winger, #14, NK Trnje U19: a match profile from MatchIQ reports on four matches, with his player films."
+  ],
+  "fr": [
+   "Anwar Suljić | Profil de match | Afritech Sports",
+   "Anwar Suljić, ailier droit, n° 14, NK Trnje U19 : un profil de match tiré des rapports MatchIQ de quatre matchs, avec ses films de joueur."
+  ],
+  "pt": [
+   "Anwar Suljić | Perfil de jogo | Afritech Sports",
+   "Anwar Suljić, ponta-direita, camisa 14, NK Trnje sub-19: um perfil de jogo a partir de relatórios MatchIQ de quatro partidas, com seus vídeos."
+  ],
+  "sw": [
+   "Anwar Suljić | Wasifu wa mechi | Afritech Sports",
+   "Anwar Suljić, winga wa kulia, nambari 14, NK Trnje U19: wasifu wa mechi kutoka ripoti za MatchIQ za mechi nne, pamoja na video zake."
+  ],
+  "hr": [
+   "Anwar Suljić | Profil s utakmica | Afritech Sports",
+   "Anwar Suljić, desno krilo, broj 14, NK Trnje U19: profil iz MatchIQ izvještaja s četiri utakmice, s njegovim videozapisima."
+  ]
+ },
+ "coaches/anthony-mwangi-muthee/index.html": {
+  "en": [
+   "Anthony Mwangi Muthee | Coach CV | Afritech Sports",
+   "Coach CV of Anthony Mwangi Muthee, Kenyan head coach with Kenyan Premier League, National Super League and academy experience."
+  ],
+  "fr": [
+   "Anthony Mwangi Muthee | CV Entraîneur | Afritech Sports",
+   "CV d’Anthony Mwangi Muthee, entraîneur principal kényan passé par la Kenyan Premier League, la National Super League et le football d’académie."
+  ],
+  "pt": [
+   "Anthony Mwangi Muthee | CV do treinador | Afritech Sports",
+   "CV de Anthony Mwangi Muthee, treinador queniano com experiência na Kenyan Premier League, na National Super League e em academias."
+  ],
+  "sw": [
+   "Anthony Mwangi Muthee | CV ya Kocha | Afritech Sports",
+   "CV ya Anthony Mwangi Muthee, kocha mkuu Mkenya mwenye uzoefu wa Kenyan Premier League, National Super League na akademia."
+  ],
+  "hr": [
+   "Anthony Mwangi Muthee | CV trenera | Afritech Sports",
+   "CV Anthonyja Mwangija Mutheeja, kenijskog glavnog trenera s iskustvom u kenijskoj Premier ligi, National Super League i akademijama."
+  ]
+ }
+}

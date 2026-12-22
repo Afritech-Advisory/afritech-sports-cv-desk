@@ -1,0 +1,1 @@
+Liberation Sans (subset to Croatian and Western European letters), (c) 2012 Red Hat, Inc., SIL Open Font License 1.1: https://openfontlicense.org. Same letter widths as Helvetica. Used by tools/pdf_sw.py for the Croatian fillable PDFs.
