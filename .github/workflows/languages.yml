@@ -13,12 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install beautifulsoup4 playwright pikepdf reportlab
+      - run: pip install beautifulsoup4 playwright pikepdf reportlab fonttools
       - run: python -m playwright install --with-deps chromium
       - name: Build all four languages (stops on a missing translation)
         run: python tools/build.py
       - name: Pages in the pull request match the build
-        run: git diff --exit-code -- . ':(exclude)forms/*-sw.pdf' || (echo "Run python3 tools/build.py and commit the result." && exit 1)
+        run: git diff --exit-code -- . ':(exclude)forms/*-sw.pdf' ':(exclude)forms/*-hr.pdf' || (echo "Run python3 tools/build.py and commit the result." && exit 1)
       - name: Seen in match strip (rules, four languages)
         run: python tools/test_seen_in_match.py
       - name: No English on any translated page at 390 px

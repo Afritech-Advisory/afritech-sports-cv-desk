@@ -55,8 +55,12 @@ def views():
     for src in build.GENERATED + build.LEGACY:
         for c in ("fr", "pt", "sw") + (("hr",) if src in i18n.HR_FORMS else ()):
             out.append((src.replace(".html", SUFFIX[c] + ".html"), c, ""))
+    # the address each language has for search engines
+    for page, codes in build.INPLACE.items():
+        if page not in build.OWN_LANGS:
+            out += [(page[: -len("index.html")] + c + ".html", c, "") for c in codes if c != "en"]
     for d in build.DASHBOARDS:
-        for c in ("fr", "pt", "sw"):
+        for c in ("fr", "pt", "sw", "hr"):
             out.append((d, c, f"?lang={c}"))
     return out
 

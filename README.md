@@ -8,7 +8,9 @@ Live: https://afritech-advisory.github.io/afritech-sports-cv-desk/
 
 ## Languages
 
-Every page is in English, Français, Kiswahili and Português (BR). The five desk pages and Anwar Suljić's profile are in Hrvatski too (`i18n/hr.json`), and so are all ten forms (`-hr.html`, listed in `HR_FORMS` in `tools/i18n.py`). The form dashboards, the sample layouts and the fillable PDFs are not in Croatian. Names (people, clubs, Afritech Sports, MatchIQ, WhatsApp, LinkedIn), the email address and the phone number stay as written.
+Every page is in English, Français, Kiswahili and Português (BR). The five desk pages and Anwar Suljić's profile are in Hrvatski too (`i18n/hr.json`), and so are all ten forms (`-hr.html`, listed in `HR_FORMS` in `tools/i18n.py`), the sample layouts, the form dashboards, the fillable PDFs and the profiles of Amini Nshimirimana, Anwar Suljić and Anthony Mwangi Muthee. Names (people, clubs, Afritech Sports, MatchIQ, WhatsApp, LinkedIn), the email address and the phone number stay as written.
+
+**One address per language for Google** (`tools/seo.py`, runs last in the build): every desk page keeps its English address, which switches language in place, and also gets `fr.html`, `sw.html`, `pt.html` and `hr.html` in its folder, each in that language only with its own title, description and canonical. Titles and descriptions live in `i18n/seo.json`; a new page needs an entry there or the build stops. `sitemap.xml` lists every address with its other languages. Never delete `google8651b71c765154ef.html`: it proves to Google that the site is ours.
 
 - Desk pages and sample layouts switch language in place with the language buttons (or `?lang=fr|pt|sw`).
 - Coach, scout and analyst forms, and the player, scout and coach forms in `/forms`, have `-fr`, `-ptbr` and `-sw` copies made by the build from the English form. The Kiswahili fillable PDFs are made from the English PDFs.
