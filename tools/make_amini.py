@@ -36,9 +36,10 @@ verd = ''.join(f'<div class="aud-panel" data-aud="{k}"><span class="verdict">{v[
 means = ''.join(f'<div class="aud-panel" data-aud="{k}"><h3>{v[2]}</h3><ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in v[3]) + f'</ul><p class="nextstep"><span>Next step</span> {E(v[4])}</p></div>' for k, v in AUD.items())
 kpis = [('4', '', 'goals in his first two group matches'), ('67', '%', "of Burundi's group-stage goals"), ('11', '', 'league goals in 2024/25'), ('12+', '', 'league goals in 2025/26'), ('C', '', 'captain of Burundi U20')]
 kp = ''.join(f'<div class="kpi" style="--k:{i}"><div class="kv"><span>{a}</span><small>{b}</small></div><p>{E(c)}</p></div>' for i, (a, b, c) in enumerate(kpis))
-rows = [('15 September 2026', 'South Sudan 0–4 Burundi', 'Two goals, before half-time. Captain.'),
+# newest first (Andrew, 23 Dec 2026)
+rows = [('22 September 2026', 'Tanzania 2–0 Burundi', 'No goal against the strongest defence of the group, with a bicycle-kick attempt in the 12th minute.'),
         ('17 September 2026', 'Burundi 2–0 Kenya', 'Two goals: he opened the scoring after ten minutes and added a second-half header. Burundi reached the semi-finals.'),
-        ('22 September 2026', 'Tanzania 2–0 Burundi', 'No goal against the strongest defence of the group, with a bicycle-kick attempt in the 12th minute.')]
+        ('15 September 2026', 'South Sudan 0–4 Burundi', 'Two goals, before half-time. Captain.')]
 tbl = ''.join(f'<tr><td>{E(a)}</td><td><b>{E(b)}</b></td><td>{E(c)}</td></tr>' for a, b, c in rows)
 strengths = ['Repeat goal production across the senior league and the CECAFA U20.', 'Attacks central finishing zones with conviction.',
              'Direct in the moments that decide matches.', 'Captaincy and competitive responsibility.',
