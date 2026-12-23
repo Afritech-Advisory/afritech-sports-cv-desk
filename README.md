@@ -25,6 +25,14 @@ python3 tools/check_lang.py   # opens every translated page at 390 px; stops if 
 
 The same two steps run on every pull request (`.github/workflows/languages.yml`). Never publish with missing translations and never ship English inside a translated page.
 
+## Newest first, everywhere (Andrew, 23 Dec 2026)
+
+"Always the new info needs to be on top and the rest descending in that order as otherwise it would not attract repeat visitors, and this applies to the whole website in all languages. That's the rule."
+
+Career steps, match records, match notes, videos and awards on every profile run from the newest to the oldest, coming events first.
+Numbered source lists and side-by-side comparison tables keep their set order. Write the English page in that order; the build
+carries it to every language.
+
 ## "Seen in match" strip (12 Dec 2026)
 
 A player page gets one drawn still from a match, up to three fact chips, "Seen in N matches" and the
