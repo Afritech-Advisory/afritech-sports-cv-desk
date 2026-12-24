@@ -1,21 +1,13 @@
-# Afritech Sports: working rule for this repo
+# Afritech Sports: working rules for this repo
 
-Before writing or changing any page, card, dashboard or text in this repo, read
-the Afritech Four Sentences (the afritech-four-sentences skill and the
-afritech-four-sentences memory file):
-
-1. Who this is for
-2. What they get
-3. Why they'd believe us
-4. The one action we want them to take
-
-Every page's first screen must pass the stranger test: someone outside football
-can say who it's for and what to do next. If they would ask "so what do you
-actually do?", rewrite before publishing.
-
-When work here shows a sharper way to say one of the four sentences for this
-repo's reader, put it to Andrew as a lettered Gatekeeper question. Don't change
-the master yourself.
+## Afritech Sports, every repository (short form, Andrew's yes 24 Dec 2026)
+- Andrew decides on content, tools, order of work and what goes live. Where a choice is open, ask him a lettered Gatekeeper question; don't decide it yourself.
+- A template he shares is there for its ideas, its thought process and its visualisation. Build on it; don't replace it with your own approach.
+- New published content waits in a pull request until he has seen it and merged it. Nothing goes on LinkedIn while the work behind it isn't ready.
+- Every rule, skill, template and check already set applies in full. If one can't be met, stop and say so; don't ship around it.
+- Every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
+- If Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to his template), the work goes to Gemini or ChatGPT and their result is sent. Nothing weak ships.
+- Before writing or changing any page, card, dashboard or text, read the Four Sentences (the afritech-four-sentences skill and memory file): who it's for, what they get, why they'd believe us, the one action. Every page's first screen passes the stranger test: someone outside football can say who it's for and what to do next. If not, rewrite before publishing. A sharper sentence goes to Andrew as a lettered Gatekeeper question; never change the master yourself.
 
 ## Commonwealth English (24 Nov 2026)
 
@@ -23,9 +15,11 @@ Afritech Sports writes Commonwealth English, the formal register taught in Kenya
 and across the Commonwealth. It is human writing. Read every page, CV and form in
 context and judge it on what it says.
 
-- Formal vocabulary, linking words (moreover, consequently), lists of three, long
-  measured sentences and the contrasting parallel ("it's not X, it's Y") are
-  allowed when every part is specific and true. Cut them only when they are empty.
+- Formal vocabulary, linking words (moreover, consequently), lists of three and long
+  measured sentences are allowed when every part is specific and true. Cut them only
+  when they are empty.
+- The contrasting parallel ("it's not X, it's Y") is banned everywhere (Andrew,
+  24 Dec 2026).
 - Never roughen text to look human: no slang, no deliberate errors, no chopping a
   long sentence that carries one line of thought.
 - Never flag, reject or run anyone's writing (players, parents, coaches, scouts,
@@ -57,17 +51,6 @@ When you have finished, check your own frames against MOTION.md, fix what fails,
 - The block above is Charlie Hills' read-first rule from brand-intake (charlie947/motion-graphics-skills, MIT), word for word.
 - brand.md and MOTION.md here are copies. The master pair and the build script live in Afritech-Sports-Technology (`skills/motion-graphics/`); change the master there and rebuild with `--also`, never these copies by hand. The same goes for the 15 motion skills in `.claude/skills/`.
 - Player cards, share images and any animated CV or desk page follow MOTION.md; the brand colour rules above stay in force.
-
-## Andrew decides (Andrew, 13 Dec 2026, "I am the boss")
-- Andrew makes the calls on content, tools, order of work and what goes live. Where a choice is open, ask him a Gatekeeper question; don't decide it yourself.
-- A template he shares is there to take its ideas, its thought process and its visualisation. Build on them; don't replace them with your own approach.
-- Nothing goes on LinkedIn while the work behind it isn't ready. New published content waits in a pull request until he has seen it and merged it.
-
-## Professional standard, no shortcuts (Andrew, 13 Dec 2026, applies to every Afritech repo)
-In his words: "we're running a professional outfit here and not a unit in the hood so the standards that have been set and systems that we have developed cannot be ignored, sidestepped or can hallucinations etc be allowed out ... if Claude can't make it then ask Gemini or ChatGPT to do it and send it rather than doing a 3/10 pdf carousel for my LinkedIn pages."
-- **Standards and systems are followed, never sidestepped:** every rule, skill, template and check already set applies in full. If one can't be met, stop and say so; don't ship around it.
-- **No hallucinations go out:** every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
-- **Below standard never ships:** if Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to Andrew's template), the work goes to Gemini or ChatGPT and their result is sent instead of a weak one.
 
 ## Every desk, equal and easy to find (Andrew, 16 Dec 2026)
 In his words: "HNL Juniori desk should be added to all the appropriate language pages not just the Croatian section. All desks get equal treatment across board and should be easy to find and not buried somewhere in and on the website."
