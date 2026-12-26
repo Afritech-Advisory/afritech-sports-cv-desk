@@ -35,6 +35,8 @@ INPLACE = {
     "analysts/sample-layout/index.html": ALL + ["hr"],
     "forms/index.html": ALL + ["hr"],
     "amini-nshimirimana/index.html": ALL + ["hr"],
+    # Juma Issa Abushiri: English, French, Brazilian Portuguese and Kiswahili (Andrew, 26 Dec 2026). Built by make_abushiri.py.
+    "juma-abushiri/index.html": ALL,
     # Anwar Suljić plays in Croatia: his profile is in Croatian too (Andrew, 16 Dec 2026)
     "anwar-suljic/index.html": ALL + ["hr"],
     # Alen Suljić's Scout CV is in English and French; its own content switches itself, the build only
