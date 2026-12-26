@@ -174,6 +174,12 @@ def translate_mono(html, code, tr, js_map, base, variants, page):
                                                        or el.get("property") in ("og:title", "og:description")):
             el["content"] = tr(el["content"])
         if el.name == "a" and el.has_attr("href"):
+            own = el.get(f"data-href-{code}")  # a link written for each language, such as a WhatsApp message
+            for k in [k for k in el.attrs if k.startswith("data-href-")]:
+                del el[k]
+            if own:
+                el["href"] = own
+                continue
             h = el["href"]
             if h.startswith(HOME):
                 el["href"] = re.sub(r"([?&])lang=[a-z]+&?", r"\1", h)
