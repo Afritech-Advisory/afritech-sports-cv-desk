@@ -1,11 +1,12 @@
 # Builds juma-abushiri/index.html (26 Dec 2026) from the scouting report of the same date. English source; French, Brazilian
 # Portuguese and Kiswahili are in T below and go into i18n/*.json. Run before tools/build.py.
-# No date of birth, photo, fee or representative on the page. No player under 18 is named.
-import re, html, json, math, pathlib
+# Photo supplied by Andrew, 26 Dec 2026. No date of birth, fee or representative on the page. No player under 18 is named.
+import base64, re, html, json, math, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 j = (ROOT / 'jackson-dwanga/index.html').read_text(encoding='utf-8')
 page_css = re.search(r'<head>.*?(<style[^>]*>.*?</style>)', j, re.S).group(1)
 logo = re.search(r'<div class="brand">\s*<img src="([^"]+)"', j).group(1)
+PHOTO = 'data:image/jpeg;base64,' + base64.b64encode((ROOT / 'juma-abushiri/photo.jpg').read_bytes()).decode()
 WA = 'https://wa.me/254723859787?text=Hello%20Afritech%20Sports%2C%20please%20send%20me%20your%20East%20Africa%20watchlist.'
 WAL = ''.join(f' data-href-{c}="{u}"' for c, u in {'en': 'https://wa.me/254723859787?text=Hello%20Afritech%20Sports%2C%20please%20send%20me%20your%20East%20Africa%20watchlist.', 'fr': 'https://wa.me/254723859787?text=Bonjour%20Afritech%20Sports%2C%20merci%20de%20m%27envoyer%20votre%20liste%20d%27Afrique%20de%20l%27Est.', 'pt': 'https://wa.me/254723859787?text=Ol%C3%A1%2C%20Afritech%20Sports.%20Gostaria%20de%20receber%20a%20lista%20da%20%C3%81frica%20Oriental.', 'sw': 'https://wa.me/254723859787?text=Habari%20Afritech%20Sports%2C%20naomba%20orodha%20yenu%20ya%20vipaji%20vya%20Afrika%20Mashariki.'}.items())
 T = [tuple(x.split(' | ')) for x in '''Scouting dashboard · 26 December 2026 | Tableau de scouting · 26 décembre 2026 | Painel de scouting · 26 de dezembro de 2026 | Dashibodi ya uskauti · 26 Desemba 2026
@@ -194,7 +195,7 @@ out=f'''<!doctype html>
 <link rel="canonical" href="{URL}">
 {page_css}
 <meta property="og:image" content="{URL}share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<style>.peer{{width:100%;border-collapse:collapse;margin:8px 0}}.cols+h3{{margin-top:30px}}.peer th,.peer td{{padding:10px 8px;text-align:center;border-top:1px solid var(--line)}}.peer th:first-child,.peer td:first-child{{text-align:left}}.peer i{{display:inline-block;width:18px;height:18px;border-radius:50%;background:#0059AD}}.peer .me{{background:var(--teal-soft)}}.vids a{{display:inline-block;padding:8px 0}}.initials{{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;border:5px solid var(--teal);background:#041448;color:#EEF1F7;font:800 48px/1 Montserrat,sans-serif}}
+<style>.peer{{width:100%;border-collapse:collapse;margin:8px 0}}.cols+h3{{margin-top:30px}}.peer th,.peer td{{padding:10px 8px;text-align:center;border-top:1px solid var(--line)}}.peer th:first-child,.peer td:first-child{{text-align:left}}.peer i{{display:inline-block;width:18px;height:18px;border-radius:50%;background:#0059AD}}.peer .me{{background:var(--teal-soft)}}.vids a{{display:inline-block;padding:8px 0}}.initials{{object-fit:cover;display:grid;place-items:center;width:150px;height:150px;border-radius:50%;border:5px solid var(--teal);background:#041448;color:#EEF1F7;font:800 48px/1 Montserrat,sans-serif}}
 .id>div{{min-width:0}}h1{{font-size:clamp(34px,4.1vw,46px)}}a.btn{{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;margin-top:16px}}
 .kpis{{grid-template-columns:repeat(4,1fr)}}.nextstep .L{{display:inline;padding:0;margin:0;background:none;font:inherit;letter-spacing:normal;text-transform:none}}.nextstep>span:not(.L) .L{{text-transform:uppercase;letter-spacing:.08em}}
 .steps{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}}.steps li{{background:var(--teal-soft);border-radius:18px;padding:16px;min-width:0}}.steps em{{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0059AD;color:#EEF1F7;font-style:normal;font-weight:800;margin-bottom:8px}}.steps p{{margin:4px 0 0}}.steps li:last-child{{background:#041448;color:#EEF1F7}}.steps li:last-child em{{background:#7DB8F2;color:#041448}}
@@ -215,7 +216,7 @@ out=f'''<!doctype html>
 <!-- afs-langs:start --><!-- afs-langs:end -->
 <section class="hero sec-hero" id="top">
   <div class="hero-grid">
-    <div class="card"><div class="id"><div class="initials" aria-hidden="true">JA</div>
+    <div class="card"><div class="id"><img class="initials" src="{PHOTO}" alt="Juma Issa Abushiri" translate="no" width="150" height="150">
         <div><p class="eyebrow">{t("Player CV")}</p><h1>Juma Issa Abushiri</h1><p class="sub">{t("Left-footed winger · Young Africans · Tanzania under-20 · aged 18")}</p><p class="sub"><b>{t("Plays on either wing. Our view: best on the right, coming inside onto his left foot")}</b></p></div></div>
       {verd}
       <p>{t("Our report of 20 September 2026 named him among Tanzania's scorers and wingers at the under-20 qualifiers.")}</p>
