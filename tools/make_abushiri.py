@@ -114,6 +114,8 @@ Scouts & agents | Recruteurs et agents | Olheiros e agentes | Maskauti na mawaka
 Player & family | Joueur et famille | Jogador e família | Mchezaji na familia
 Federation | Fédération | Federação | Shirikisho
 Next step | Prochaine étape | Próximo passo | Hatua inayofuata
+Our September report named him. | Notre rapport de septembre l'avait cité. | Nosso relatório de setembro citou o nome dele. | Ripoti yetu ya Septemba ilimtaja.
+Two days later he scored in the semi-final, straight from a corner. | Deux jours plus tard, il marquait en demi-finale, directement sur corner. | Dois dias depois, ele marcou na semifinal, direto de um escanteio. | Siku mbili baadaye alifunga katika nusu fainali, moja kwa moja kutoka kwenye kona.
 Our report of 20 September 2026 named him among Tanzania's scorers and wingers at the under-20 qualifiers. | Notre rapport du 20 septembre 2026 le citait parmi les buteurs et les ailiers de la Tanzanie aux éliminatoires U20. | Nosso relatório de 20 de setembro de 2026 citou o jogador entre os goleadores e pontas da Tanzânia nas eliminatórias sub-20. | Ripoti yetu ya 20 Septemba 2026 ilimtaja kati ya wafungaji na mawinga wa Tanzania katika mechi za kufuzu za U20.
 We review him again at the Under-20 Africa Cup of Nations and update his grade by 26 March 2027. | Nous le réévaluerons à la CAN U20 et mettrons sa note à jour d'ici le 26 mars 2027. | Vamos reavaliá-lo na Copa Africana de Nações Sub-20 e atualizar a nota até 26 de março de 2027. | Tutamtathmini tena katika AFCON U20 na kusasisha alama yake kufikia 26 Machi 2027.
 Also written Djuma Abushiri and Juma Aushiri; known at home as Chuga Boy. | Aussi écrit Djuma Abushiri et Juma Aushiri ; surnommé Chuga Boy dans son pays. | Também grafado Djuma Abushiri e Juma Aushiri; conhecido em seu país como Chuga Boy. | Pia huandikwa Djuma Abushiri na Juma Aushiri; nyumbani hujulikana kama Chuga Boy.
@@ -215,11 +217,12 @@ out=f'''<!doctype html>
 <main class="wrap">
 <!-- afs-langs:start --><!-- afs-langs:end -->
 <section class="hero sec-hero" id="top">
+<div style="background:#006CD2;color:#fff;border-radius:16px;padding:16px 20px;margin:0 0 16px"><p style="font-size:clamp(23px,4.6vw,36px);font-weight:800;line-height:1.15;margin:0;color:#fff">{t("Our September report named him.")}</p><p style="font-size:clamp(16px,2vw,19px);font-weight:600;line-height:1.4;margin:6px 0 0;color:#fff">{t("Our report of 20 September 2026 named him among Tanzania's scorers and wingers at the under-20 qualifiers.")}</p><p style="font-size:clamp(16px,2vw,19px);font-weight:600;line-height:1.4;margin:4px 0 0;color:#fff">{t("Two days later he scored in the semi-final, straight from a corner.")}</p></div>
   <div class="hero-grid">
     <div class="card"><div class="id"><img class="initials" src="{PHOTO}" alt="Juma Issa Abushiri" translate="no" width="150" height="150">
         <div><p class="eyebrow">{t("Player CV")}</p><h1>Juma Issa Abushiri</h1><p class="sub">{t("Left-footed winger · Young Africans · Tanzania under-20 · aged 18")}</p><p class="sub"><b>{t("Plays on either wing. Our view: best on the right, coming inside onto his left foot")}</b></p></div></div>
       {verd}
-      <p>{t("Our report of 20 September 2026 named him among Tanzania's scorers and wingers at the under-20 qualifiers.")}</p>
+      
       {CTA}
     </div>
     <div class="card means" style="display:block;margin-top:0">{means}<p>{t("We review him again at the Under-20 Africa Cup of Nations and update his grade by 26 March 2027.")}</p></div>
