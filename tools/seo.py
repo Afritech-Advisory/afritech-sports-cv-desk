@@ -96,7 +96,7 @@ def copy_html(en_html, page, c, codes, meta, inplace, trs):
             continue
         if a.get(f"data-href-{c}"):
             a["href"] = a[f"data-href-{c}"]
-        elif a["href"].startswith(i18n.HOME):
+        elif a["href"].startswith(i18n.HOME) and not a["href"].startswith(i18n.DESK_SITES):
             a["href"] = i18n.add_param(a["href"], "lang", c)
         elif not re.match(r"^(https?:|mailto:|tel:|#|data:|javascript:)", a["href"]):
             p, hs, frag = a["href"].partition("#")
@@ -199,7 +199,7 @@ def profile_copy(en_html, page, tr, inplace):
             a["href"] = i18n.profile_href(page, t, True) + ("#" + h.split("#")[1] if "#" in h else "")
         elif h == SITE:  # before HOME: the desk now sits inside the home site's address
             a["href"] = SITE + "hr.html"
-        elif h.startswith(i18n.HOME):
+        elif h.startswith(i18n.HOME) and not h.startswith(i18n.DESK_SITES):
             a["href"] = i18n.add_param(h, "lang", "hr")
         elif h in i18n.LANG_FOLDERS:
             a["href"] = h + "hr/"

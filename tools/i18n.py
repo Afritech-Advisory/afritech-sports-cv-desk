@@ -35,8 +35,10 @@ IP_EXTRA = [("hr", "Hrvatski", "hr", "-hr")]
 LANGS_IP = LANGS + IP_EXTRA
 HOME = "https://afritechsports.github.io/"
 SEO_PAGES = set(json.loads((I18N / "seo.json").read_text(encoding="utf-8")))
-LANG_FOLDERS = {"https://afritech-advisory.github.io/afritech-matchiq/",
-                "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/"}
+LANG_FOLDERS = {"https://afritechsports.github.io/matchiq/",
+                "https://afritechsports.github.io/tournament-desk/hnl-juniori/"}
+# these desks sit inside HOME since 30 Dec 2026 and have their own language copies, so ?lang= is never added to them
+DESK_SITES = (HOME + "tournament-desk/", HOME + "matchiq/")
 LETTER = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
 AUTO_KEEP = re.compile(r"^(\S+@\S+\.\S+|https?://\S+|\+?[\d\s()./:–-]+|v\d[\d.]*|[A-Z]{2,4}\d*)$")
 MONO_ATTRS = ("alt", "title", "aria-label", "placeholder", "data-label")
@@ -181,7 +183,7 @@ def translate_mono(html, code, tr, js_map, base, variants, page):
                 el["href"] = own
                 continue
             h = el["href"]
-            if h.startswith(HOME):
+            if h.startswith(HOME) and not h.startswith(DESK_SITES):
                 el["href"] = re.sub(r"([?&])lang=[a-z]+&?", r"\1", h)
                 el["href"] = add_param(el["href"], "lang", code)
             elif has_variant(page, h, variants):
@@ -240,7 +242,7 @@ def add_param(h, k, v):
 IP_JS = """<script id="afs-i18n-js">(function(){var L=%s,T=%s,H=%s,HOME="%s";
 function pick(){var m=/[?&]lang=([a-z-]+)/i.exec(location.search),q=m&&m[1].toLowerCase(),a={ptbr:"pt","pt-br":"pt"};q=a[q]||q;if(q&&L.indexOf(q)>=0){try{localStorage.setItem("afs-lang",q)}catch(e){}return q}try{var s=localStorage.getItem("afs-lang");if(s&&L.indexOf(s)>=0)return s}catch(e){}var n=(navigator.language||"").slice(0,2).toLowerCase();return L.indexOf(n)>=0?n:"en"}
 function withLang(h,c){var p=h.split("#"),u=p[0].replace(/([?&])lang=[^&#]*&?/,"$1").replace(/[?&]$/,"");if(c!=="en"||u.indexOf(HOME)===0)u+=(u.indexOf("?")<0?"?":"&")+"lang="+c;return u+(p.length>1?"#"+p.slice(1).join("#"):"")}
-function apply(c){window.__afsLang=c;document.documentElement.lang=H[c];if(T[c])document.title=T[c];var a=document.querySelectorAll("a[href]");for(var i=0;i<a.length;i++){var el=a[i],d=el.getAttribute("data-href-"+c),h=el.getAttribute("href");if(d){el.setAttribute("href",d);continue}if(!h||/^(mailto:|tel:|#|data:|javascript:)/i.test(h))continue;if(/^https?:/i.test(h)&&h.indexOf(HOME)!==0)continue;el.setAttribute("href",withLang(h,c))}}
+function apply(c){window.__afsLang=c;document.documentElement.lang=H[c];if(T[c])document.title=T[c];var a=document.querySelectorAll("a[href]");for(var i=0;i<a.length;i++){var el=a[i],d=el.getAttribute("data-href-"+c),h=el.getAttribute("href");if(d){el.setAttribute("href",d);continue}if(!h||/^(mailto:|tel:|#|data:|javascript:)/i.test(h))continue;if(/^https?:/i.test(h)&&(h.indexOf(HOME)!==0||h.indexOf(HOME+"tournament-desk/")===0||h.indexOf(HOME+"matchiq/")===0))continue;el.setAttribute("href",withLang(h,c))}}
 var c=pick(),r=document.getElementById("l-"+c);if(r)r.checked=true;apply(c);
 for(var i=0;i<L.length;i++){var x=document.getElementById("l-"+L[i]);if(x)x.addEventListener("change",(function(k){return function(){try{localStorage.setItem("afs-lang",k)}catch(e){}apply(k)}})(L[i]))}})();</script>"""
 
