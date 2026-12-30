@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 import i18n
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://afritech-advisory.github.io/afritech-sports-cv-desk/"
+SITE = "https://afritechsports.github.io/cv-desk/"
 HL = {"en": "en", "fr": "fr", "pt": "pt-BR", "sw": "sw", "hr": "hr"}
 OG = {"en": "en_GB", "fr": "fr_FR", "pt": "pt_BR", "sw": "sw_KE", "hr": "hr_HR"}
 NAMES = {c: lab for c, lab, _, _ in i18n.LANGS_IP}
@@ -197,12 +197,12 @@ def profile_copy(en_html, page, tr, inplace):
         t = i18n.profile_target(page, h)
         if t:
             a["href"] = i18n.profile_href(page, t, True) + ("#" + h.split("#")[1] if "#" in h else "")
+        elif h == SITE:  # before HOME: the desk now sits inside the home site's address
+            a["href"] = SITE + "hr.html"
         elif h.startswith(i18n.HOME):
             a["href"] = i18n.add_param(h, "lang", "hr")
         elif h in i18n.LANG_FOLDERS:
             a["href"] = h + "hr/"
-        elif h == SITE:
-            a["href"] = SITE + "hr.html"
         elif not re.match(r"^(https?:|mailto:|tel:|#|data:|javascript:)", h):
             p = re.split(r"[?#]", h)[0]
             q = posixpath.normpath(posixpath.join(here, p))

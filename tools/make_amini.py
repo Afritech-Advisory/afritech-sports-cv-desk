@@ -55,7 +55,7 @@ mk = ''.join(f'<li><b>{E(a)}</b> <span class="verdict" style="font-size:13px;pad
 li = lambda xs: ''.join(f'<li>{E(x)}</li>' for x in xs)
 DESC = "Afritech scouting dashboard: Amini Nshimirimana, Burundi U20 captain and striker at Vision FC."
 OG = "Burundi's U20 captain and CECAFA U20 group-stage top scorer, with two double-figure league seasons."
-URL = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/amini-nshimirimana/'
+URL = 'https://afritechsports.github.io/cv-desk/amini-nshimirimana/'
 out = f'''<!doctype html>
 <html lang="en">
 <head>

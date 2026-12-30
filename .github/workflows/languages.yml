@@ -4,7 +4,7 @@ name: Languages check
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [source]
 jobs:
   languages:
     runs-on: ubuntu-latest
