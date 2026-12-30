@@ -2,9 +2,15 @@
 
 Football CVs for players, coaches, scouts and analysts, built and reviewed by Afritech Sports Technology and Innovation Group Limited.
 
-Live: https://afritech-advisory.github.io/afritech-sports-cv-desk/
+Live: https://afritechsports.github.io/cv-desk/
 
 © 2026 Afritech Sports Technology and Innovation Group Limited. All rights reserved. The forms, questions, layouts and pages in this repository may not be copied, adapted, republished or used to train AI systems without written permission. Contact: andrewrukidi@gmail.com
+
+## Where it lives (Andrew, 30 Dec 2026: the desks run from the main website)
+
+- **Work here, on the `source` branch.** Pull requests go to `source`.
+- **Live desk:** the `cv-desk/` folder on the `main` branch of AfritechSports/afritechsports.github.io. After a change: `python3 tools/build.py`, then `python3 tools/publish.py site DIR`, copy DIR onto that folder and open a pull request there.
+- **Old address** (afritech-advisory.github.io/afritech-sports-cv-desk/): the `main` branch of this repository. It only forwards to the new address and keeps old pictures, films and PDFs working. Rebuild it with `python3 tools/publish.py old DIR` when a page is added or a form changes. Never delete it: old links are in posts, emails and PDFs.
 
 ## Languages
 

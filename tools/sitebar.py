@@ -11,7 +11,7 @@ TD = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-
 DESKS = [("icc", "Intercontinental Cup Desk", TD + "intercontinental-cup-2026/"),
          ("desk", "U-17 Tournament Desk", TD),
          ("jun", "1. HNL Juniori Desk", TD + "hnl-juniori/"),
-         ("cv", "CV Desk", "https://afritech-advisory.github.io/afritech-sports-cv-desk/"),
+         ("cv", "CV Desk", "https://afritechsports.github.io/cv-desk/"),
          ("miq", "MatchIQ library", "https://afritech-advisory.github.io/afritech-matchiq/")]
 CSS = """<style id="afs-bar-css">
 /* Afritech brand rule (settled 3 Dec 2026): logo navy #041448 + blue #006CD2 only, Montserrat only; never plain white or black backgrounds; dark grounds = navy #041448; blue text on navy #7DB8F2, on light tints #0059AD; all text AA. */
