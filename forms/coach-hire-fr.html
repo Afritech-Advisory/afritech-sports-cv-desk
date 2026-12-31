@@ -987,12 +987,12 @@ textarea{resize:vertical;}
   <summary><span class="sec-num">11A</span><span class="sec-title">Conditions de nomination</span><span class="chev">▾</span></summary>
   <div class="sec-body">
 <div class="field">
-  <label for="coachfr_ac_buyout">Plafond de rachat de contrat</label>
-  <input type="text" id="coachfr_ac_buyout" name="coachfr_ac_buyout" data-label="Plafond de rachat de contrat">
+  <label for="coachfr_ac_buyout">Indemnité de rachat envisagée</label>
+  <input type="text" id="coachfr_ac_buyout" name="coachfr_ac_buyout" data-label="Indemnité de rachat envisagée">
 </div>
 <div class="field">
-  <label for="coachfr_ac_package">Plafond de rémunération</label>
-  <input type="text" id="coachfr_ac_package" name="coachfr_ac_package" data-label="Plafond de rémunération">
+  <label for="coachfr_ac_package">Rémunération envisagée</label>
+  <input type="text" id="coachfr_ac_package" name="coachfr_ac_package" data-label="Rémunération envisagée">
 </div>
 <div class="field">
   <span class="qlabel">Décision sur le calendrier de nomination</span>
@@ -1009,30 +1009,30 @@ textarea{resize:vertical;}
   <textarea id="coachfr_ac_verify" name="coachfr_ac_verify" rows="2" data-label="Poursuivre uniquement si — condition(s) de vérification"></textarea>
 </div>
 <div class="field">
-  <label for="coachfr_ac_walk" id="coachfr_ac_walk_lab">Seuil de retrait</label>
-  <textarea id="coachfr_ac_walk" name="coachfr_ac_walk" rows="2" data-label="Seuil de retrait"></textarea>
+  <label for="coachfr_ac_walk" id="coachfr_ac_walk_lab">Ce qui ferait changer votre décision</label>
+  <textarea id="coachfr_ac_walk" name="coachfr_ac_walk" rows="2" data-label="Ce qui ferait changer votre décision"></textarea>
 </div>
   </div>
 </details>
 <details class="section">
-  <summary><span class="sec-num">12</span><span class="sec-title">Registre des risques et de la vérification</span><span class="chev">▾</span></summary>
+  <summary><span class="sec-num">12</span><span class="sec-title">Points à vérifier</span><span class="chev">▾</span></summary>
   <div class="sec-body">
     
     
 <div class="repeat" id="coachfr_registre_des_risques">
-  <span class="qlabel">Registre des risques</span>
+  <span class="qlabel">Point à vérifier</span>
   <div class="cards" id="coachfr_registre_des_risques_cards"></div>
   <button type="button" class="add-btn" onclick="addCard('coachfr_registre_des_risques')">+ Ajouter une entrée</button>
   <template id="coachfr_registre_des_risques_tpl">
     <div class="card">
       <button type="button" class="rm-btn" onclick="this.closest('.card').remove()">Supprimer</button>
-    <div class="field"><label>Domaine de risque</label><input type="text" name="coachfr_registre_des_risques_domaine_de_risque[]" data-label="Registre des risques — Domaine de risque"></div>
-    <div class="field"><label>Constat</label><input type="text" name="coachfr_registre_des_risques_constat[]" data-label="Registre des risques — Constat"></div>
-    <div class="field"><label>Probabilité</label><input type="text" name="coachfr_registre_des_risques_probabilit[]" data-label="Registre des risques — Probabilité"></div>
-    <div class="field"><label>Impact</label><input type="text" name="coachfr_registre_des_risques_impact[]" data-label="Registre des risques — Impact"></div>
-    <div class="field"><label>Confiance dans les preuves</label><input type="text" name="coachfr_registre_des_risques_confiance_dans_les_preuves[]" data-label="Registre des risques — Confiance dans les preuves"></div>
-    <div class="field"><label>Atténuation / condition</label><input type="text" name="coachfr_registre_des_risques_att_nuation_condition[]" data-label="Registre des risques — Atténuation / condition"></div>
-    <div class="field"><label>Responsable / échéance</label><input type="text" name="coachfr_registre_des_risques_responsable_ch_ance[]" data-label="Registre des risques — Responsable / échéance"></div>
+    <div class="field"><label>Domaine</label><input type="text" name="coachfr_registre_des_risques_domaine_de_risque[]" data-label="Point à vérifier — Domaine"></div>
+    <div class="field"><label>Constat</label><input type="text" name="coachfr_registre_des_risques_constat[]" data-label="Point à vérifier — Constat"></div>
+    <div class="field"><label>Probabilité</label><input type="text" name="coachfr_registre_des_risques_probabilit[]" data-label="Point à vérifier — Probabilité"></div>
+    <div class="field"><label>Impact</label><input type="text" name="coachfr_registre_des_risques_impact[]" data-label="Point à vérifier — Impact"></div>
+    <div class="field"><label>Confiance dans les preuves</label><input type="text" name="coachfr_registre_des_risques_confiance_dans_les_preuves[]" data-label="Point à vérifier — Confiance dans les preuves"></div>
+    <div class="field"><label>Atténuation / condition</label><input type="text" name="coachfr_registre_des_risques_att_nuation_condition[]" data-label="Point à vérifier — Atténuation / condition"></div>
+    <div class="field"><label>Responsable / échéance</label><input type="text" name="coachfr_registre_des_risques_responsable_ch_ance[]" data-label="Point à vérifier — Responsable / échéance"></div>
     </div>
   </template>
 </div>

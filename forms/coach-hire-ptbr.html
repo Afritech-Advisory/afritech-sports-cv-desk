@@ -987,12 +987,12 @@ textarea{resize:vertical;}
   <summary><span class="sec-num">11A</span><span class="sec-title">Condições da contratação</span><span class="chev">▾</span></summary>
   <div class="sec-body">
 <div class="field">
-  <label for="coachptbr_ac_buyout">Teto da rescisão contratual</label>
-  <input type="text" id="coachptbr_ac_buyout" name="coachptbr_ac_buyout" data-label="Teto da rescisão contratual">
+  <label for="coachptbr_ac_buyout">Valor da rescisão que você tem em mente</label>
+  <input type="text" id="coachptbr_ac_buyout" name="coachptbr_ac_buyout" data-label="Valor da rescisão que você tem em mente">
 </div>
 <div class="field">
-  <label for="coachptbr_ac_package">Teto de remuneração</label>
-  <input type="text" id="coachptbr_ac_package" name="coachptbr_ac_package" data-label="Teto de remuneração">
+  <label for="coachptbr_ac_package">Remuneração que você tem em mente</label>
+  <input type="text" id="coachptbr_ac_package" name="coachptbr_ac_package" data-label="Remuneração que você tem em mente">
 </div>
 <div class="field">
   <span class="qlabel">Decisão sobre o momento da contratação</span>
@@ -1009,30 +1009,30 @@ textarea{resize:vertical;}
   <textarea id="coachptbr_ac_verify" name="coachptbr_ac_verify" rows="2" data-label="Prosseguir somente se — condição(ões) de verificação"></textarea>
 </div>
 <div class="field">
-  <label for="coachptbr_ac_walk" id="coachptbr_ac_walk_lab">Linha de desistência</label>
-  <textarea id="coachptbr_ac_walk" name="coachptbr_ac_walk" rows="2" data-label="Linha de desistência"></textarea>
+  <label for="coachptbr_ac_walk" id="coachptbr_ac_walk_lab">O que mudaria sua decisão</label>
+  <textarea id="coachptbr_ac_walk" name="coachptbr_ac_walk" rows="2" data-label="O que mudaria sua decisão"></textarea>
 </div>
   </div>
 </details>
 <details class="section">
-  <summary><span class="sec-num">12</span><span class="sec-title">Registro de Riscos e Verificação</span><span class="chev">▾</span></summary>
+  <summary><span class="sec-num">12</span><span class="sec-title">Pontos a verificar</span><span class="chev">▾</span></summary>
   <div class="sec-body">
     
     
 <div class="repeat" id="coachptbr_risco">
-  <span class="qlabel">Risco</span>
+  <span class="qlabel">Ponto a verificar</span>
   <div class="cards" id="coachptbr_risco_cards"></div>
   <button type="button" class="add-btn" onclick="addCard('coachptbr_risco')">+ Adicionar entrada</button>
   <template id="coachptbr_risco_tpl">
     <div class="card">
       <button type="button" class="rm-btn" onclick="this.closest('.card').remove()">Remover</button>
-    <div class="field"><label>Área de risco</label><input type="text" name="coachptbr_risco_area_de_risco[]" data-label="Risco — Área de risco"></div>
-    <div class="field"><label>Constatação</label><input type="text" name="coachptbr_risco_constatacao[]" data-label="Risco — Constatação"></div>
-    <div class="field"><label>Probabilidade</label><input type="text" name="coachptbr_risco_probabilidade[]" data-label="Risco — Probabilidade"></div>
-    <div class="field"><label>Impacto</label><input type="text" name="coachptbr_risco_impacto[]" data-label="Risco — Impacto"></div>
-    <div class="field"><label>Confiança nas evidências</label><input type="text" name="coachptbr_risco_confianca_nas_evidencias[]" data-label="Risco — Confiança nas evidências"></div>
-    <div class="field"><label>Mitigação / condição</label><input type="text" name="coachptbr_risco_mitigacao_condicao[]" data-label="Risco — Mitigação / condição"></div>
-    <div class="field"><label>Responsável / prazo</label><input type="text" name="coachptbr_risco_responsavel_prazo[]" data-label="Risco — Responsável / prazo"></div>
+    <div class="field"><label>Área</label><input type="text" name="coachptbr_risco_area_de_risco[]" data-label="Ponto a verificar — Área"></div>
+    <div class="field"><label>Constatação</label><input type="text" name="coachptbr_risco_constatacao[]" data-label="Ponto a verificar — Constatação"></div>
+    <div class="field"><label>Probabilidade</label><input type="text" name="coachptbr_risco_probabilidade[]" data-label="Ponto a verificar — Probabilidade"></div>
+    <div class="field"><label>Impacto</label><input type="text" name="coachptbr_risco_impacto[]" data-label="Ponto a verificar — Impacto"></div>
+    <div class="field"><label>Confiança nas evidências</label><input type="text" name="coachptbr_risco_confianca_nas_evidencias[]" data-label="Ponto a verificar — Confiança nas evidências"></div>
+    <div class="field"><label>Mitigação / condição</label><input type="text" name="coachptbr_risco_mitigacao_condicao[]" data-label="Ponto a verificar — Mitigação / condição"></div>
+    <div class="field"><label>Responsável / prazo</label><input type="text" name="coachptbr_risco_responsavel_prazo[]" data-label="Ponto a verificar — Responsável / prazo"></div>
     </div>
   </template>
 </div>

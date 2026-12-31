@@ -130,7 +130,10 @@ def main():
                 hm = translate_bar(hm, trs[c])
                 changed += write(out, i18n.add_lang_row(hm, base, c, src))
                 continue
-            changed += write(out, i18n.translate_mono(html, c, trs[c], js_map(tables, c), base, VARIANTS, src))
+            page = i18n.translate_mono(html, c, trs[c], js_map(tables, c), base, VARIANTS, src)
+            if out == "scouts/scout-assessment-hr.html":  # here the fee is the scout's own pay, not a transfer fee
+                page = page.replace("Odšteta koju imate na umu", "Naknada koju imate na umu")
+            changed += write(out, page)
     # 4. dashboards
     for d in DASHBOARDS:
         html = sitebar.inject((ROOT / d).read_text(encoding="utf-8"), "cv", "cv")
@@ -157,6 +160,10 @@ def main():
         sys.exit(f"Kiswahili PDFs not built: {e}. Install with: pip install pikepdf reportlab")
     pdf_sw.main("sw")
     pdf_sw.main("hr")
+    # internal wording (Andrew, 31 Dec 2026): none of our own working words on a page or fillable PDF a customer can open
+    import subprocess
+    if subprocess.run([sys.executable, str(ROOT / "tools/internal_wording_check.py"), str(ROOT)]).returncode:
+        sys.exit("Build stopped: internal wording on a page or fillable PDF a customer can open.")
 
 
 def hand_made():

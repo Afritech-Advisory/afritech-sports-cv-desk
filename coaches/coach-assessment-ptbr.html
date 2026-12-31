@@ -1048,12 +1048,12 @@ textarea{resize:vertical;}
 <summary><span class="sec-num">11A</span><span class="sec-title">Condições da contratação</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="field">
-<label for="coach_ac_buyout">Teto da rescisão contratual</label>
-<input data-label="Teto da rescisão contratual" id="coach_ac_buyout" name="coach_ac_buyout" type="text"/>
+<label for="coach_ac_buyout">Valor da rescisão que você tem em mente</label>
+<input data-label="Valor da rescisão que você tem em mente" id="coach_ac_buyout" name="coach_ac_buyout" type="text"/>
 </div>
 <div class="field">
-<label for="coach_ac_package">Teto de remuneração</label>
-<input data-label="Teto de remuneração" id="coach_ac_package" name="coach_ac_package" type="text"/>
+<label for="coach_ac_package">Remuneração que você tem em mente</label>
+<input data-label="Remuneração que você tem em mente" id="coach_ac_package" name="coach_ac_package" type="text"/>
 </div>
 <div class="field">
 <span class="qlabel">Decisão sobre o momento da contratação</span>
@@ -1069,28 +1069,28 @@ textarea{resize:vertical;}
 <textarea data-label="Prosseguir somente se — condição(ões) de verificação" id="coach_ac_verify" name="coach_ac_verify" rows="2"></textarea>
 </div>
 <div class="field">
-<label for="coach_ac_walk" id="coach_ac_walk_lab">Linha de desistência</label>
-<textarea data-label="Linha de desistência" id="coach_ac_walk" name="coach_ac_walk" rows="2"></textarea>
+<label for="coach_ac_walk" id="coach_ac_walk_lab">O que mudaria sua decisão</label>
+<textarea data-label="O que mudaria sua decisão" id="coach_ac_walk" name="coach_ac_walk" rows="2"></textarea>
 </div>
 </div>
 </details>
 <details class="section">
-<summary><span class="sec-num">12</span><span class="sec-title">Registro de Riscos e Verificação</span><span class="chev">▾</span></summary>
+<summary><span class="sec-num">12</span><span class="sec-title">Pontos a verificar</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="repeat" id="coach_risk_entry">
-<span class="qlabel">Registro de risco</span>
+<span class="qlabel">Ponto a verificar</span>
 <div class="cards" id="coach_risk_entry_cards"></div>
 <button class="add-btn" onclick="addCard('coach_risk_entry')" type="button">+ Adicionar entrada</button>
 <template id="coach_risk_entry_tpl">
 <div class="card">
 <button class="rm-btn" onclick="this.closest('.card').remove()" type="button">Remover</button>
-<div class="field"><label>Área de risco</label><input data-label="Registro de risco — Área de risco" name="coach_risk_entry_risk_area[]" type="text"/></div>
-<div class="field"><label>Constatação</label><input data-label="Registro de risco — Constatação" name="coach_risk_entry_finding[]" type="text"/></div>
-<div class="field"><label>Probabilidade</label><input data-label="Registro de risco — Probabilidade" name="coach_risk_entry_probability[]" type="text"/></div>
-<div class="field"><label>Impacto</label><input data-label="Registro de risco — Impacto" name="coach_risk_entry_impact[]" type="text"/></div>
-<div class="field"><label>Confiança nas evidências</label><input data-label="Registro de risco — Confiança nas evidências" name="coach_risk_entry_evidence_confidence[]" type="text"/></div>
-<div class="field"><label>Mitigação / condição</label><input data-label="Registro de risco — Mitigação / condição" name="coach_risk_entry_mitigation_condition[]" type="text"/></div>
-<div class="field"><label>Responsável / prazo</label><input data-label="Registro de risco — Responsável / prazo" name="coach_risk_entry_owner_deadline[]" type="text"/></div>
+<div class="field"><label>Área</label><input data-label="Ponto a verificar — Área" name="coach_risk_entry_risk_area[]" type="text"/></div>
+<div class="field"><label>Constatação</label><input data-label="Ponto a verificar — Constatação" name="coach_risk_entry_finding[]" type="text"/></div>
+<div class="field"><label>Probabilidade</label><input data-label="Ponto a verificar — Probabilidade" name="coach_risk_entry_probability[]" type="text"/></div>
+<div class="field"><label>Impacto</label><input data-label="Ponto a verificar — Impacto" name="coach_risk_entry_impact[]" type="text"/></div>
+<div class="field"><label>Confiança nas evidências</label><input data-label="Ponto a verificar — Confiança nas evidências" name="coach_risk_entry_evidence_confidence[]" type="text"/></div>
+<div class="field"><label>Mitigação / condição</label><input data-label="Ponto a verificar — Mitigação / condição" name="coach_risk_entry_mitigation_condition[]" type="text"/></div>
+<div class="field"><label>Responsável / prazo</label><input data-label="Ponto a verificar — Responsável / prazo" name="coach_risk_entry_owner_deadline[]" type="text"/></div>
 </div>
 </template>
 </div>

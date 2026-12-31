@@ -1296,12 +1296,12 @@ textarea{resize:vertical;}
 <div class="sec-body">
 <p class="note">Za igrače mlađe od 18 godina ovo polje postaje „Nastaviti samo uz uvjete zaštite“: upišite samo razvojne uvjete i uvjete zaštite, nikad odštete ni plaće.</p>
 <div class="field" data-money="1">
-<label for="scout_dc_fee">Gornja granica odštete</label>
-<input data-label="Gornja granica odštete" id="scout_dc_fee" name="scout_dc_fee" type="text"/>
+<label for="scout_dc_fee">Odšteta koju imate na umu</label>
+<input data-label="Odšteta koju imate na umu" id="scout_dc_fee" name="scout_dc_fee" type="text"/>
 </div>
 <div class="field" data-money="1">
-<label for="scout_dc_wage">Gornja granica plaće</label>
-<input data-label="Gornja granica plaće" id="scout_dc_wage" name="scout_dc_wage" type="text"/>
+<label for="scout_dc_wage">Plaća koju imate na umu</label>
+<input data-label="Plaća koju imate na umu" id="scout_dc_wage" name="scout_dc_wage" type="text"/>
 </div>
 <div class="field">
 <span class="qlabel">Odluka o mjestu za registraciju</span>
@@ -1317,28 +1317,28 @@ textarea{resize:vertical;}
 <textarea data-label="Nastaviti samo ako — uvjeti provjere" id="scout_dc_verify" name="scout_dc_verify" rows="2"></textarea>
 </div>
 <div class="field">
-<label for="scout_dc_walk" id="scout_dc_walk_lab">Granica za odustajanje</label>
-<textarea data-label="Granica za odustajanje" id="scout_dc_walk" name="scout_dc_walk" rows="2"></textarea>
+<label for="scout_dc_walk" id="scout_dc_walk_lab">Što bi promijenilo vašu odluku</label>
+<textarea data-label="Što bi promijenilo vašu odluku" id="scout_dc_walk" name="scout_dc_walk" rows="2"></textarea>
 </div>
 </div>
 </details>
 <details class="section">
-<summary><span class="sec-num">14</span><span class="sec-title">Popis rizika i provjera</span><span class="chev">▾</span></summary>
+<summary><span class="sec-num">14</span><span class="sec-title">Stavke za provjeru</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="repeat" id="scout_risk_entry">
-<span class="qlabel">Unos rizika</span>
+<span class="qlabel">Stavka za provjeru</span>
 <div class="cards" id="scout_risk_entry_cards"></div>
 <button class="add-btn" onclick="addCard('scout_risk_entry')" type="button">+ Dodaj unos</button>
 <template id="scout_risk_entry_tpl">
 <div class="card">
 <button class="rm-btn" onclick="this.closest('.card').remove()" type="button">Ukloni</button>
-<div class="field"><label>Područje rizika</label><input data-label="Unos rizika — Područje rizika" name="scout_risk_entry_risk_area[]" type="text"/></div>
-<div class="field"><label>Nalaz</label><input data-label="Unos rizika — Nalaz" name="scout_risk_entry_finding[]" type="text"/></div>
-<div class="field"><label>Vjerojatnost</label><input data-label="Unos rizika — Vjerojatnost" name="scout_risk_entry_probability[]" type="text"/></div>
-<div class="field"><label>Utjecaj</label><input data-label="Unos rizika — Utjecaj" name="scout_risk_entry_impact[]" type="text"/></div>
-<div class="field"><label>Pouzdanost dokaza</label><input data-label="Unos rizika — Pouzdanost dokaza" name="scout_risk_entry_evidence_confidence[]" type="text"/></div>
-<div class="field"><label>Ublažavanje / uvjet</label><input data-label="Unos rizika — Ublažavanje / uvjet" name="scout_risk_entry_mitigation_condition[]" type="text"/></div>
-<div class="field"><label>Odgovorna osoba / rok</label><input data-label="Unos rizika — Odgovorna osoba / rok" name="scout_risk_entry_owner_deadline[]" type="text"/></div>
+<div class="field"><label>Područje</label><input data-label="Stavka za provjeru — Područje" name="scout_risk_entry_risk_area[]" type="text"/></div>
+<div class="field"><label>Nalaz</label><input data-label="Stavka za provjeru — Nalaz" name="scout_risk_entry_finding[]" type="text"/></div>
+<div class="field"><label>Vjerojatnost</label><input data-label="Stavka za provjeru — Vjerojatnost" name="scout_risk_entry_probability[]" type="text"/></div>
+<div class="field"><label>Utjecaj</label><input data-label="Stavka za provjeru — Utjecaj" name="scout_risk_entry_impact[]" type="text"/></div>
+<div class="field"><label>Pouzdanost dokaza</label><input data-label="Stavka za provjeru — Pouzdanost dokaza" name="scout_risk_entry_evidence_confidence[]" type="text"/></div>
+<div class="field"><label>Ublažavanje / uvjet</label><input data-label="Stavka za provjeru — Ublažavanje / uvjet" name="scout_risk_entry_mitigation_condition[]" type="text"/></div>
+<div class="field"><label>Odgovorna osoba / rok</label><input data-label="Stavka za provjeru — Odgovorna osoba / rok" name="scout_risk_entry_owner_deadline[]" type="text"/></div>
 </div>
 </template>
 </div>

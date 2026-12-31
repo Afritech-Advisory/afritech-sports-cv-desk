@@ -1099,12 +1099,12 @@ textarea{resize:vertical;}
   <summary><span class="sec-num">11A</span><span class="sec-title">Appointment conditions</span><span class="chev">▾</span></summary>
   <div class="sec-body">
 <div class="field">
-  <label for="coach_ac_buyout">Buy-out ceiling</label>
-  <input type="text" id="coach_ac_buyout" name="coach_ac_buyout" data-label="Buy-out ceiling">
+  <label for="coach_ac_buyout">Buy-out you have in mind</label>
+  <input type="text" id="coach_ac_buyout" name="coach_ac_buyout" data-label="Buy-out you have in mind">
 </div>
 <div class="field">
-  <label for="coach_ac_package">Package ceiling</label>
-  <input type="text" id="coach_ac_package" name="coach_ac_package" data-label="Package ceiling">
+  <label for="coach_ac_package">Package you have in mind</label>
+  <input type="text" id="coach_ac_package" name="coach_ac_package" data-label="Package you have in mind">
 </div>
 <div class="field">
   <span class="qlabel">Appointment-timing decision</span>
@@ -1121,30 +1121,30 @@ textarea{resize:vertical;}
   <textarea id="coach_ac_verify" name="coach_ac_verify" rows="2" data-label="Proceed only if — verification condition(s)"></textarea>
 </div>
 <div class="field">
-  <label for="coach_ac_walk" id="coach_ac_walk_lab">Walk-away line</label>
-  <textarea id="coach_ac_walk" name="coach_ac_walk" rows="2" data-label="Walk-away line"></textarea>
+  <label for="coach_ac_walk" id="coach_ac_walk_lab">What would change your decision</label>
+  <textarea id="coach_ac_walk" name="coach_ac_walk" rows="2" data-label="What would change your decision"></textarea>
 </div>
   </div>
 </details>
 <details class="section">
-  <summary><span class="sec-num">12</span><span class="sec-title">Risk &amp; Verification Register</span><span class="chev">▾</span></summary>
+  <summary><span class="sec-num">12</span><span class="sec-title">Points to check</span><span class="chev">▾</span></summary>
   <div class="sec-body">
     
     
 <div class="repeat" id="coach_risk_entry">
-  <span class="qlabel">Risk entry</span>
+  <span class="qlabel">Point to check</span>
   <div class="cards" id="coach_risk_entry_cards"></div>
   <button type="button" class="add-btn" onclick="addCard('coach_risk_entry')">+ Add entry</button>
   <template id="coach_risk_entry_tpl">
     <div class="card">
       <button type="button" class="rm-btn" onclick="this.closest('.card').remove()">Remove</button>
-    <div class="field"><label>Risk Area</label><input type="text" name="coach_risk_entry_risk_area[]" data-label="Risk entry — Risk Area"></div>
-    <div class="field"><label>Finding</label><input type="text" name="coach_risk_entry_finding[]" data-label="Risk entry — Finding"></div>
-    <div class="field"><label>Probability</label><input type="text" name="coach_risk_entry_probability[]" data-label="Risk entry — Probability"></div>
-    <div class="field"><label>Impact</label><input type="text" name="coach_risk_entry_impact[]" data-label="Risk entry — Impact"></div>
-    <div class="field"><label>Evidence Confidence</label><input type="text" name="coach_risk_entry_evidence_confidence[]" data-label="Risk entry — Evidence Confidence"></div>
-    <div class="field"><label>Mitigation / Condition</label><input type="text" name="coach_risk_entry_mitigation_condition[]" data-label="Risk entry — Mitigation / Condition"></div>
-    <div class="field"><label>Owner / Deadline</label><input type="text" name="coach_risk_entry_owner_deadline[]" data-label="Risk entry — Owner / Deadline"></div>
+    <div class="field"><label>Area</label><input type="text" name="coach_risk_entry_risk_area[]" data-label="Point to check — Area"></div>
+    <div class="field"><label>Finding</label><input type="text" name="coach_risk_entry_finding[]" data-label="Point to check — Finding"></div>
+    <div class="field"><label>Probability</label><input type="text" name="coach_risk_entry_probability[]" data-label="Point to check — Probability"></div>
+    <div class="field"><label>Impact</label><input type="text" name="coach_risk_entry_impact[]" data-label="Point to check — Impact"></div>
+    <div class="field"><label>Evidence Confidence</label><input type="text" name="coach_risk_entry_evidence_confidence[]" data-label="Point to check — Evidence Confidence"></div>
+    <div class="field"><label>Mitigation / Condition</label><input type="text" name="coach_risk_entry_mitigation_condition[]" data-label="Point to check — Mitigation / Condition"></div>
+    <div class="field"><label>Owner / Deadline</label><input type="text" name="coach_risk_entry_owner_deadline[]" data-label="Point to check — Owner / Deadline"></div>
     </div>
   </template>
 </div>

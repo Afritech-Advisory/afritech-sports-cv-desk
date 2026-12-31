@@ -1006,8 +1006,8 @@ textarea{resize:vertical;}
 <summary><span class="sec-num">11A</span><span class="sec-title">Conditions de nomination</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="field">
-<label for="asm_salary_or_day_rate_ceiling">Plafond de salaire ou de tarif journalier</label>
-<input data-label="Plafond de salaire ou de tarif journalier" id="asm_salary_or_day_rate_ceiling" name="asm_salary_or_day_rate_ceiling" type="text"/>
+<label for="asm_salary_or_day_rate_ceiling">Salaire ou tarif journalier envisagé</label>
+<input data-label="Salaire ou tarif journalier envisagé" id="asm_salary_or_day_rate_ceiling" name="asm_salary_or_day_rate_ceiling" type="text"/>
 </div>
 <div class="field">
 <label for="asm_test_project_or_trial_condition">Condition de projet test ou d'essai</label>
@@ -1026,22 +1026,22 @@ textarea{resize:vertical;}
 </div>
 </details>
 <details class="section">
-<summary><span class="sec-num">12</span><span class="sec-title">Registre des risques et de la vérification</span><span class="chev">▾</span></summary>
+<summary><span class="sec-num">12</span><span class="sec-title">Points à vérifier</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="repeat" id="asm_risk_entry">
-<span class="qlabel">Registre des risques</span>
+<span class="qlabel">Point à vérifier</span>
 <div class="cards" id="asm_risk_entry_cards"></div>
-<button class="add-btn" onclick="addCard('asm_risk_entry')" type="button">+ Ajouter un risque</button>
+<button class="add-btn" onclick="addCard('asm_risk_entry')" type="button">+ Ajouter une entrée</button>
 <template id="asm_risk_entry_tpl">
 <div class="card">
 <button class="rm-btn" onclick="this.closest('.card').remove()" type="button">Supprimer</button>
-<div class="field"><label>Domaine de risque</label><input data-label="Registre des risques — Domaine de risque" name="asm_risk_entry_risk_area[]" type="text"/></div>
-<div class="field"><label>Constat</label><input data-label="Registre des risques — Constat" name="asm_risk_entry_finding[]" type="text"/></div>
-<div class="field"><label>Probabilité</label><input data-label="Registre des risques — Probabilité" name="asm_risk_entry_probability[]" type="text"/></div>
-<div class="field"><label>Impact</label><input data-label="Registre des risques — Impact" name="asm_risk_entry_impact[]" type="text"/></div>
-<div class="field"><label>Confiance dans les preuves</label><input data-label="Registre des risques — Confiance dans les preuves" name="asm_risk_entry_evidence_confidence[]" type="text"/></div>
-<div class="field"><label>Atténuation / condition</label><input data-label="Registre des risques — Atténuation / condition" name="asm_risk_entry_mitigation_condition[]" type="text"/></div>
-<div class="field"><label>Responsable / échéance</label><input data-label="Registre des risques — Responsable / échéance" name="asm_risk_entry_owner_deadline[]" type="text"/></div>
+<div class="field"><label>Domaine</label><input data-label="Point à vérifier — Domaine" name="asm_risk_entry_risk_area[]" type="text"/></div>
+<div class="field"><label>Constat</label><input data-label="Point à vérifier — Constat" name="asm_risk_entry_finding[]" type="text"/></div>
+<div class="field"><label>Probabilité</label><input data-label="Point à vérifier — Probabilité" name="asm_risk_entry_probability[]" type="text"/></div>
+<div class="field"><label>Impact</label><input data-label="Point à vérifier — Impact" name="asm_risk_entry_impact[]" type="text"/></div>
+<div class="field"><label>Confiance dans les preuves</label><input data-label="Point à vérifier — Confiance dans les preuves" name="asm_risk_entry_evidence_confidence[]" type="text"/></div>
+<div class="field"><label>Atténuation / condition</label><input data-label="Point à vérifier — Atténuation / condition" name="asm_risk_entry_mitigation_condition[]" type="text"/></div>
+<div class="field"><label>Responsable / échéance</label><input data-label="Point à vérifier — Responsable / échéance" name="asm_risk_entry_owner_deadline[]" type="text"/></div>
 </div>
 </template>
 </div>
