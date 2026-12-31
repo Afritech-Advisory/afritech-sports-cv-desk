@@ -834,8 +834,8 @@ textarea{resize:vertical;}
   <summary><span class="sec-num">11</span><span class="sec-title">Appointment conditions</span><span class="chev">▾</span></summary>
   <div class="sec-body">
 <div class="field">
-  <label for="sas_fee_ceiling">Fee ceiling</label>
-  <input type="text" id="sas_fee_ceiling" name="sas_fee_ceiling" data-label="Fee ceiling">
+  <label for="sas_fee_ceiling">Fee you have in mind</label>
+  <input type="text" id="sas_fee_ceiling" name="sas_fee_ceiling" data-label="Fee you have in mind">
 </div>
 <div class="field">
   <label for="sas_trial_assignment_before_appointment">Trial assignment before appointment</label><p class="hint">For example three reports on named players, compared with your own staff.</p>
@@ -855,22 +855,22 @@ textarea{resize:vertical;}
   </div>
 </details>
 <details class="section">
-  <summary><span class="sec-num">12</span><span class="sec-title">Risk &amp; Verification Register</span><span class="chev">▾</span></summary>
+  <summary><span class="sec-num">12</span><span class="sec-title">Points to check</span><span class="chev">▾</span></summary>
   <div class="sec-body">
 <div class="repeat" id="sas_risk_entry">
-  <span class="qlabel">Risk entry</span>
+  <span class="qlabel">Point to check</span>
   <div class="cards" id="sas_risk_entry_cards"></div>
   <button type="button" class="add-btn" onclick="addCard('sas_risk_entry')">+ Add entry</button>
   <template id="sas_risk_entry_tpl">
     <div class="card">
       <button type="button" class="rm-btn" onclick="this.closest('.card').remove()">Remove</button>
-    <div class="field"><label>Risk Area</label><input type="text" name="sas_risk_entry_risk_area[]" data-label="Risk entry — Risk Area"></div>
-    <div class="field"><label>Finding</label><input type="text" name="sas_risk_entry_finding[]" data-label="Risk entry — Finding"></div>
-    <div class="field"><label>Probability</label><input type="text" name="sas_risk_entry_probability[]" data-label="Risk entry — Probability"></div>
-    <div class="field"><label>Impact</label><input type="text" name="sas_risk_entry_impact[]" data-label="Risk entry — Impact"></div>
-    <div class="field"><label>Evidence Confidence</label><input type="text" name="sas_risk_entry_evidence_confidence[]" data-label="Risk entry — Evidence Confidence"></div>
-    <div class="field"><label>Mitigation / Condition</label><input type="text" name="sas_risk_entry_mitigation_condition[]" data-label="Risk entry — Mitigation / Condition"></div>
-    <div class="field"><label>Owner / Deadline</label><input type="text" name="sas_risk_entry_owner_deadline[]" data-label="Risk entry — Owner / Deadline"></div>
+    <div class="field"><label>Area</label><input type="text" name="sas_risk_entry_risk_area[]" data-label="Point to check — Area"></div>
+    <div class="field"><label>Finding</label><input type="text" name="sas_risk_entry_finding[]" data-label="Point to check — Finding"></div>
+    <div class="field"><label>Probability</label><input type="text" name="sas_risk_entry_probability[]" data-label="Point to check — Probability"></div>
+    <div class="field"><label>Impact</label><input type="text" name="sas_risk_entry_impact[]" data-label="Point to check — Impact"></div>
+    <div class="field"><label>Evidence Confidence</label><input type="text" name="sas_risk_entry_evidence_confidence[]" data-label="Point to check — Evidence Confidence"></div>
+    <div class="field"><label>Mitigation / Condition</label><input type="text" name="sas_risk_entry_mitigation_condition[]" data-label="Point to check — Mitigation / Condition"></div>
+    <div class="field"><label>Owner / Deadline</label><input type="text" name="sas_risk_entry_owner_deadline[]" data-label="Point to check — Owner / Deadline"></div>
     </div>
   </template>
 </div>

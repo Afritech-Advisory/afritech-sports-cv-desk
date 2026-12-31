@@ -1006,8 +1006,8 @@ textarea{resize:vertical;}
 <summary><span class="sec-num">11A</span><span class="sec-title">Uvjeti imenovanja</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="field">
-<label for="asm_salary_or_day_rate_ceiling">Gornja granica plaće ili dnevnice</label>
-<input data-label="Gornja granica plaće ili dnevnice" id="asm_salary_or_day_rate_ceiling" name="asm_salary_or_day_rate_ceiling" type="text"/>
+<label for="asm_salary_or_day_rate_ceiling">Plaća ili dnevnica koju imate na umu</label>
+<input data-label="Plaća ili dnevnica koju imate na umu" id="asm_salary_or_day_rate_ceiling" name="asm_salary_or_day_rate_ceiling" type="text"/>
 </div>
 <div class="field">
 <label for="asm_test_project_or_trial_condition">Uvjet probnog projekta ili probnog razdoblja</label>
@@ -1026,22 +1026,22 @@ textarea{resize:vertical;}
 </div>
 </details>
 <details class="section">
-<summary><span class="sec-num">12</span><span class="sec-title">Popis rizika i provjera</span><span class="chev">▾</span></summary>
+<summary><span class="sec-num">12</span><span class="sec-title">Stavke za provjeru</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="repeat" id="asm_risk_entry">
-<span class="qlabel">Unos rizika</span>
+<span class="qlabel">Stavka za provjeru</span>
 <div class="cards" id="asm_risk_entry_cards"></div>
-<button class="add-btn" onclick="addCard('asm_risk_entry')" type="button">+ Dodaj rizik</button>
+<button class="add-btn" onclick="addCard('asm_risk_entry')" type="button">+ Dodaj unos</button>
 <template id="asm_risk_entry_tpl">
 <div class="card">
 <button class="rm-btn" onclick="this.closest('.card').remove()" type="button">Ukloni</button>
-<div class="field"><label>Područje rizika</label><input data-label="Unos rizika — Područje rizika" name="asm_risk_entry_risk_area[]" type="text"/></div>
-<div class="field"><label>Nalaz</label><input data-label="Unos rizika — Nalaz" name="asm_risk_entry_finding[]" type="text"/></div>
-<div class="field"><label>Vjerojatnost</label><input data-label="Unos rizika — Vjerojatnost" name="asm_risk_entry_probability[]" type="text"/></div>
-<div class="field"><label>Utjecaj</label><input data-label="Unos rizika — Utjecaj" name="asm_risk_entry_impact[]" type="text"/></div>
-<div class="field"><label>Pouzdanost dokaza</label><input data-label="Unos rizika — Pouzdanost dokaza" name="asm_risk_entry_evidence_confidence[]" type="text"/></div>
-<div class="field"><label>Ublažavanje / uvjet</label><input data-label="Unos rizika — Ublažavanje / uvjet" name="asm_risk_entry_mitigation_condition[]" type="text"/></div>
-<div class="field"><label>Odgovorna osoba / rok</label><input data-label="Unos rizika — Odgovorna osoba / rok" name="asm_risk_entry_owner_deadline[]" type="text"/></div>
+<div class="field"><label>Područje</label><input data-label="Stavka za provjeru — Područje" name="asm_risk_entry_risk_area[]" type="text"/></div>
+<div class="field"><label>Nalaz</label><input data-label="Stavka za provjeru — Nalaz" name="asm_risk_entry_finding[]" type="text"/></div>
+<div class="field"><label>Vjerojatnost</label><input data-label="Stavka za provjeru — Vjerojatnost" name="asm_risk_entry_probability[]" type="text"/></div>
+<div class="field"><label>Utjecaj</label><input data-label="Stavka za provjeru — Utjecaj" name="asm_risk_entry_impact[]" type="text"/></div>
+<div class="field"><label>Pouzdanost dokaza</label><input data-label="Stavka za provjeru — Pouzdanost dokaza" name="asm_risk_entry_evidence_confidence[]" type="text"/></div>
+<div class="field"><label>Ublažavanje / uvjet</label><input data-label="Stavka za provjeru — Ublažavanje / uvjet" name="asm_risk_entry_mitigation_condition[]" type="text"/></div>
+<div class="field"><label>Odgovorna osoba / rok</label><input data-label="Stavka za provjeru — Odgovorna osoba / rok" name="asm_risk_entry_owner_deadline[]" type="text"/></div>
 </div>
 </template>
 </div>

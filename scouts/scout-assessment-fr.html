@@ -813,8 +813,8 @@ textarea{resize:vertical;}
 <summary><span class="sec-num">11</span><span class="sec-title">Conditions de nomination</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="field">
-<label for="sas_fee_ceiling">Plafond d’indemnité de transfert</label>
-<input data-label="Plafond d’indemnité de transfert" id="sas_fee_ceiling" name="sas_fee_ceiling" type="text"/>
+<label for="sas_fee_ceiling">Honoraires envisagés</label>
+<input data-label="Honoraires envisagés" id="sas_fee_ceiling" name="sas_fee_ceiling" type="text"/>
 </div>
 <div class="field">
 <label for="sas_trial_assignment_before_appointment">Mission d'essai avant la nomination</label><p class="hint">Par exemple trois rapports sur des joueurs nommés, comparés à votre propre staff.</p>
@@ -833,22 +833,22 @@ textarea{resize:vertical;}
 </div>
 </details>
 <details class="section">
-<summary><span class="sec-num">12</span><span class="sec-title">Registre des risques et de la vérification</span><span class="chev">▾</span></summary>
+<summary><span class="sec-num">12</span><span class="sec-title">Points à vérifier</span><span class="chev">▾</span></summary>
 <div class="sec-body">
 <div class="repeat" id="sas_risk_entry">
-<span class="qlabel">Registre des risques</span>
+<span class="qlabel">Point à vérifier</span>
 <div class="cards" id="sas_risk_entry_cards"></div>
 <button class="add-btn" onclick="addCard('sas_risk_entry')" type="button">+ Ajouter une entrée</button>
 <template id="sas_risk_entry_tpl">
 <div class="card">
 <button class="rm-btn" onclick="this.closest('.card').remove()" type="button">Supprimer</button>
-<div class="field"><label>Domaine de risque</label><input data-label="Registre des risques — Domaine de risque" name="sas_risk_entry_risk_area[]" type="text"/></div>
-<div class="field"><label>Constat</label><input data-label="Registre des risques — Constat" name="sas_risk_entry_finding[]" type="text"/></div>
-<div class="field"><label>Probabilité</label><input data-label="Registre des risques — Probabilité" name="sas_risk_entry_probability[]" type="text"/></div>
-<div class="field"><label>Impact</label><input data-label="Registre des risques — Impact" name="sas_risk_entry_impact[]" type="text"/></div>
-<div class="field"><label>Confiance dans les preuves</label><input data-label="Registre des risques — Confiance dans les preuves" name="sas_risk_entry_evidence_confidence[]" type="text"/></div>
-<div class="field"><label>Atténuation / condition</label><input data-label="Registre des risques — Atténuation / condition" name="sas_risk_entry_mitigation_condition[]" type="text"/></div>
-<div class="field"><label>Responsable / échéance</label><input data-label="Registre des risques — Responsable / échéance" name="sas_risk_entry_owner_deadline[]" type="text"/></div>
+<div class="field"><label>Domaine</label><input data-label="Point à vérifier — Domaine" name="sas_risk_entry_risk_area[]" type="text"/></div>
+<div class="field"><label>Constat</label><input data-label="Point à vérifier — Constat" name="sas_risk_entry_finding[]" type="text"/></div>
+<div class="field"><label>Probabilité</label><input data-label="Point à vérifier — Probabilité" name="sas_risk_entry_probability[]" type="text"/></div>
+<div class="field"><label>Impact</label><input data-label="Point à vérifier — Impact" name="sas_risk_entry_impact[]" type="text"/></div>
+<div class="field"><label>Confiance dans les preuves</label><input data-label="Point à vérifier — Confiance dans les preuves" name="sas_risk_entry_evidence_confidence[]" type="text"/></div>
+<div class="field"><label>Atténuation / condition</label><input data-label="Point à vérifier — Atténuation / condition" name="sas_risk_entry_mitigation_condition[]" type="text"/></div>
+<div class="field"><label>Responsable / échéance</label><input data-label="Point à vérifier — Responsable / échéance" name="sas_risk_entry_owner_deadline[]" type="text"/></div>
 </div>
 </template>
 </div>
