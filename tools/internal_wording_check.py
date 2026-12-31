@@ -2,7 +2,7 @@
 
 No page a customer can open carries our internal working words: the Four Sentences, Gatekeeper, the
 stranger test, TSA, DAPI, QA scores, "signed off", "the build stops", or the old form labels
-(walk-away line, risk register, fee ceiling and the like), in any language. The check reads every
+(walk-away line, risk register, risk matrix, fee ceiling and the like), in any language. The check reads every
 built page: visible text, picture descriptions, field labels, page descriptions and the messages in
 scripts, plus the printed text and tooltips of the PDFs. One hit stops the build.
 
@@ -30,6 +30,9 @@ PHRASES = [
     r"qa (?:scores?|scoring)",
     r"seuil de retrait", r"registre des risques", r"linha de desistência", r"registro de riscos?",
     r"mstari wa kujiondoa", r"rejista ya hatari", r"ingizo la hatari",
+    r"risk matrix", r"risks? ?(?:\(s\))? logged", r"quality review(?:er)? (?:name|date)",
+    r"matrice des risques", r"matriz de riscos", r"jedwali la hatari", r"matrica rizika",
+    r"nom du contrôleur qualité", r"nome do revisor de qualidade", r"jina la mpitiaji wa ubora", r"ime osobe koja provjerava kvalitetu",
     r"granica za odustajanje", r"popisu? rizika", r"unos rizika",
 ]
 # Capital letters matter: "Qa" and "tsa" are ordinary letters in names and scripts
@@ -40,6 +43,7 @@ CAPITALS = [
 ]
 # Only when the whole label is this text (a leading number such as "14." and a "— Finding" part are ignored)
 LABELS = {
+    "one action", "une seule action", "hatua moja", "uma ação",
     "risk area", "risk areas", "domaine de risque", "área de risco", "područje rizika", "risco",
     "plafond de salaire ou de tarif journalier", "teto de salário ou diária", "kiwango cha juu cha mshahara au malipo ya siku",
     "gornja granica plaće ili dnevnice",
@@ -141,6 +145,8 @@ SELF_TEST = {
            "<label>Kiwango cha juu cha mshahara au malipo ya siku</label>", "<label>Gornja granica plaće ili dnevnice</label>",
            "<p>walk-away lines</p>", "<p>Walkaway line</p>", "<p>Fee-ceilings</p>", "<th>Risk area (Entry 1)</th>", "<p>stranger-test</p>", "<p>qa score 96</p>",
            "<p>Report signed off after the review</p>", "<p>Status: signed off</p>", "<h2>The Four<br>Sentences</h2>", "<script>x=`Risk Area`</script>", "<label>Plafond salarial</label>", "<span>Unos rizika</span>", "<b>14. Risk area</b>",
+           "<div><b>One action</b>Book a briefing.</div>", "<div><b>Hatua moja</b>Weka miadi.</div>", "<h2>Risk matrix</h2>", "<h2>Jedwali la hatari</h2>",
+           "<p>2 risk(s) logged as high probability</p>", "<p>No risks logged yet</p>", "<label>Quality reviewer name</label>", "<label>Nom du contrôleur qualité</label>",
            "<p>Gatekeeper 1D</p>", "<p>passes the stranger test</p>", "<p>Afritech-TSA grade</p>", "<p>DAPI</p>", "<p>QA score 96</p>", "<p>QA 96</p>",
            "<p>Signed off by Andrew</p>", '<script>var t={"en":"Walk-away line"}</script>',
            '<script>x="S\\u00e9uil"; y="Seuil de retrait"</script>', '<img alt="Four Sentences card">', '<meta name="description" content="QA report">'],
@@ -150,7 +156,8 @@ SELF_TEST = {
             "<p>He found space in the risk area behind the full-back</p>", "<p>Mpira ndani ya eneo la hatari dakika ya 12</p>",
             "<p>Future ceiling band</p>", "<p>Qatar (QA) hosted</p>", "<script>var QA=1,qa=2,tsa=3;</script>", "<p>Le plafond salarial de la ligue</p>",
             '<input name="coach_risk_entry_1" data-label="Area">', "<p>The keeper stayed on his line</p>", "<style>.gatekeeper{}</style>",
-            "<!-- Gatekeeper 1D --><p>Results</p>", "<p>Points to check</p>", "<p>Fee you have in mind</p>", "<table><tr><td>Risk</td><td>Area</td></tr></table>"],
+            "<!-- Gatekeeper 1D --><p>Results</p>", "<p>Points to check</p>", "<p>One action from the captain changed the game</p>", "<p>Hatua moja mbele</p>",
+            "<b>Next step</b>", "<p>He took a risk and logged 90 minutes</p>", "<label>Checked by (name)</label>", "<p>Fee you have in mind</p>", "<table><tr><td>Risk</td><td>Area</td></tr></table>"],
 }
 
 
